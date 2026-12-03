@@ -56,9 +56,22 @@ Timelinize 几乎可以从任何地方导入数据，包括电脑、手机、在
 
 ## 下载和运行
 
-下载适用于你的平台的[最新版本](https://github.com/timelinize/timelinize/releases/latest)。
+### 用 Docker 安装汉化版
 
-安装方式见[安装指南](https://timelinize.com/docs/install)。
+镜像发布后，在已安装 Docker 的电脑上运行以下命令。镜像支持 Linux amd64 和 arm64。
+
+```shell
+docker pull ghcr.io/codexspacesafe-projects/timelinize-zh:latest
+docker run -d --name timelinize-zh -p 127.0.0.1:12002:12002 -v timelinize-zh-config:/app/.config/timelinize -v timelinize-zh-data:/repo ghcr.io/codexspacesafe-projects/timelinize-zh:latest
+```
+
+在浏览器打开 <http://127.0.0.1:12002>，选择 `/repo/我的时间线` 创建时间线。Docker 数据卷会保存应用设置及时间线数据。导入电脑上的文件时，启动容器时需将所在文件夹挂载到容器中。
+
+每次向 `zh-CN` 推送都会自动构建镜像并更新 `latest`。推送 `zh-v*` 标签时还会发布同名版本镜像，比如 `zh-v1.0.0`。[构建记录](https://github.com/CodexSpaceSafe-Projects/timelinize/actions/workflows/docker-publish.yaml?query=branch%3Azh-CN)
+
+### 原生安装
+
+上游提供适用于各平台的[预编译版本](https://github.com/timelinize/timelinize/releases/latest)。汉化版也可以从 `zh-CN` 分支源码构建。[安装指南](https://timelinize.com/docs/install)
 
 ## 开发
 
