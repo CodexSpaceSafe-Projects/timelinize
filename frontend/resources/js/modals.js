@@ -45,7 +45,7 @@ on('click', '#do-entity-merge', async e => {
 	await app.MergeEntities(tlz.openRepos[0].instance_id, keepID, [mergeID]);
 	notify({
 		type: "success",
-		title: `Entities merged`,
+		title: `实体已合并`,
 		duration: 2000
 	});
 	// also update owner picture at the top if its entity was in the merge

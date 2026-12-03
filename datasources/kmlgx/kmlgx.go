@@ -46,7 +46,7 @@ func init() {
 		Name:            "kml",
 		Title:           "Keyhole (KML)",
 		Icon:            "kml.svg",
-		Description:     "A .kml file or folder of .kml files containing location tracks; requires Google extension namespace (gx)",
+		Description:     "包含位置轨迹的 .kml 文件，或存放这类文件的文件夹。需要 Google 扩展命名空间（gx）。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

@@ -38,180 +38,180 @@ func (app *App) registerCommands() {
 			Handler: app.server.handleAddEntity,
 			Method:  http.MethodPost,
 			Payload: addEntityPayload{},
-			Help:    "Creates a new entity.",
+			Help:    "创建实体。",
 		},
 		"build-info": {
 			Handler: app.server.handleBuildInfo,
 			Method:  http.MethodGet,
-			Help:    "Displays information about this build.",
+			Help:    "显示此构建版本的信息。",
 		},
 		"cancel-jobs": {
 			Handler: app.server.handleCancelJobs,
 			Method:  http.MethodPost,
 			Payload: jobsPayload{},
-			Help:    "Cancels active jobs.",
+			Help:    "取消正在运行的任务。",
 		},
 		"change-settings": {
 			Handler: app.server.handleChangeSettings,
 			Method:  http.MethodPost,
 			Payload: changeSettingsPayload{},
-			Help:    "Changes settings.",
+			Help:    "更改设置。",
 		},
 		"close-repository": {
 			Handler: app.server.handleCloseRepo,
 			Method:  http.MethodPost,
 			Payload: "",
-			Help:    "Close a timeline repository.",
+			Help:    "关闭时间线。",
 		},
 		"conversation": {
 			Handler: app.server.handleConversation,
 			Method:  http.MethodPost,
 			Payload: timeline.ItemSearchParams{},
-			Help:    "Loads a conversation.",
+			Help:    "加载一个对话。",
 		},
 		"data-sources": {
 			Handler: app.server.handleGetDataSources,
 			Method:  http.MethodGet,
-			Help:    "Returns the supported data sources.",
+			Help:    "返回支持的数据来源。",
 		},
 		"delete-items": {
 			Handler: app.server.handleDeleteItems,
 			Method:  http.MethodDelete,
 			Payload: deleteItemsPayload{},
-			Help:    "Deletes items from a timeline.",
+			Help:    "从时间线删除条目。",
 		},
 		"file-stat": {
 			Handler: app.server.handleFileStat,
 			Method:  http.MethodPost,
 			Payload: "",
-			Help:    "Returns basic information about a file or directory.",
+			Help:    "返回文件或文件夹的基本信息。",
 		},
 		"file-listing": {
 			Handler: app.server.handleFileListing,
 			Method:  http.MethodPost,
 			Payload: payloadFileListing{},
-			Help:    "Returns the list of files for a given path.",
+			Help:    "列出指定路径中的文件。",
 		},
 		"file-selector-roots": {
 			Handler: app.server.handleFileSelectorRoots,
 			Method:  http.MethodGet,
-			Help:    "Returns a list of root paths for a file picker.",
+			Help:    "返回文件选择器的根路径列表。",
 		},
 		"get-entity": {
 			Handler: app.server.handleGetEntity,
 			Method:  http.MethodPost,
 			Payload: getEntityPayload{},
-			Help:    "Returns information about the given entity.",
+			Help:    "返回指定实体的信息。",
 		},
 		"import": {
 			Handler: app.server.handleImport,
 			Method:  http.MethodPost,
 			Payload: ImportParameters{},
-			Help:    "Starts an import job.",
+			Help:    "启动导入任务。",
 		},
 		"item-classifications": {
 			Handler: app.server.handleItemClassifications,
 			Method:  http.MethodPost,
 			Payload: "",
-			Help:    "Returns the item classifications for the given timeline.",
+			Help:    "返回指定时间线的条目分类。",
 		},
 		"jobs": {
 			Handler:     app.server.handleJobs,
 			Method:      methodQuery,
 			Payload:     jobsPayload{},
 			ContentType: JSON,
-			Help:        "Gets current information about jobs.",
+			Help:        "获取任务的当前状态。",
 		},
 		"logs": {
 			Handler: app.server.handleLogs,
 			Method:  http.MethodGet,
-			Help:    "Initiates a WebSocket connection to send logs.",
+			Help:    "建立 WebSocket 连接以发送日志。",
 		},
 		"merge-entities": {
 			Handler: app.server.handleMergeEntities,
 			Method:  http.MethodPost,
 			Payload: mergeEntitiesPayload{},
-			Help:    "Merge two entities together.",
+			Help:    "合并两个实体。",
 		},
 		"next-graph": {
 			Handler: app.server.handleNextGraph,
 			Method:  http.MethodGet,
-			Help:    "Gets the next graph from an interactive import.",
+			Help:    "获取交互式导入中的下一组关联数据。",
 		},
 		"open-repositories": {
 			Handler: app.server.handleRepos,
 			Method:  http.MethodGet,
-			Help:    "Returns the list of open timelines.",
+			Help:    "返回已打开的时间线。",
 		},
 		"open-repository": {
 			Handler: app.server.handleOpenRepo,
 			Method:  http.MethodPost,
 			Payload: openRepoPayload{},
-			Help:    "Open a timeline repository.",
+			Help:    "打开时间线。",
 		},
 		"pause-job": {
 			Handler: app.server.handlePauseJob,
 			Method:  http.MethodPost,
 			Payload: jobPayload{},
-			Help:    "Pauses an active job.",
+			Help:    "暂停正在运行的任务。",
 		},
 		"plan-import": {
 			Handler: app.server.handlePlanImport,
 			Method:  http.MethodPost,
 			Payload: PlannerOptions{},
-			Help:    "Proposes an import plan in preparation for performing a data import.",
+			Help:    "生成导入计划。",
 		},
 		"recent-conversations": {
 			Handler: app.server.handleRecentConversations,
 			Method:  http.MethodPost,
 			Payload: timeline.ItemSearchParams{},
-			Help:    "Loads recent conversations.",
+			Help:    "加载最近的对话。",
 		},
 		"repository-empty": {
 			Handler: app.server.handleRepositoryEmpty,
 			Method:  http.MethodPost,
 			Payload: "",
-			Help:    "Returns whether the repository is empty or not.",
+			Help:    "检查时间线是否为空。",
 		},
 		"settings": {
 			Handler: app.server.handleSettings,
 			Method:  http.MethodGet,
-			Help:    "Returns settings for the application and opened timelines.",
+			Help:    "返回应用及已打开时间线的设置。",
 		},
 		"submit-graph": {
 			Handler: app.server.handleSubmitGraph,
 			Method:  http.MethodPost,
 			Payload: submitGraphPayload{},
-			Help:    "Submits a graph for processing during an interactive import.",
+			Help:    "提交一组关联数据以供交互式导入处理。",
 		},
 		"search-entities": {
 			Handler: app.server.handleSearchEntities,
 			Method:  http.MethodPost,
 			Payload: timeline.EntitySearchParams{},
-			Help:    "Finds and filters entities in a timeline.",
+			Help:    "在时间线中查找和筛选实体。",
 		},
 		"search-items": {
 			Handler: app.server.handleSearchItems,
 			Method:  http.MethodPost,
 			Payload: timeline.ItemSearchParams{},
-			Help:    "Finds and filters items in a timeline.",
+			Help:    "在时间线中查找和筛选条目。",
 		},
 		"start-job": {
 			Handler: app.server.handleStartJob,
 			Method:  http.MethodPost,
 			Payload: jobPayload{},
-			Help:    "Starts a job.",
+			Help:    "启动任务。",
 		},
 		"charts": {
 			Handler: app.server.handleCharts,
 			Method:  http.MethodGet,
-			Help:    "Returns statistics about the timeline for use in charts.",
+			Help:    "返回图表所需的时间线统计数据。",
 		},
 		"unpause-job": {
 			Handler: app.server.handleUnpauseJob,
 			Method:  http.MethodPost,
 			Payload: jobPayload{},
-			Help:    "Unpauses a paused job.",
+			Help:    "继续已暂停的任务。",
 		},
 	}
 }
@@ -254,7 +254,7 @@ func (e Endpoint) ServeHTTP(w http.ResponseWriter, r *http.Request) error {
 					Err:        err,
 					HTTPStatus: http.StatusBadRequest,
 					Log:        "decoding request body as JSON",
-					Message:    "Invalid JSON in request body.",
+					Message:    "请求正文中的 JSON 无效。",
 				}
 			}
 		}
@@ -281,22 +281,20 @@ func (app *App) CommandLineHelp() string {
 
 	sb := new(strings.Builder)
 
-	sb.WriteString(`Timelinize is an application to curate your portion of the global digital record by organizing
-your own data on your own computer.
+	sb.WriteString(`Timelinize 帮助你在自己的电脑上整理个人数据，保存属于自己的数字记录。
 
-It consists of a server, command line client, and web client. Timelinize can be used via a web
-page / GUI, command line (CLI), or HTTP JSON API. The CLI and API have symmetric commands
-(inputs and outputs).
+Timelinize 由服务器、命令行客户端和网页客户端组成。你可以通过网页界面、命令行（CLI）
+或 HTTP JSON API 使用。命令行和 API 支持相同的命令、输入和输出。
 
-Usage:
+用法
   timelinize [command] [args...]
 
-Examples:
+示例
   $ timelinize
   $ timelinize serve
   $ timelinize search-items --repo ... --data-text ...
 
-Available Commands:`)
+可用命令`)
 
 	for _, pair := range commands {
 		sb.WriteString("\n  ")

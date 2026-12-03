@@ -37,7 +37,7 @@ async function filterAndRenderEntitiesList() {
 		$('.entity-picture', tpl).innerHTML = avatar(true, ent, "avatar me-2").replace(/span/g, "a");
 		$('.entity-name', tpl).innerText = ent.name; // TODO: and if no name...?
 		if (ent.type && ent.type != "person") {
-			$('.entity-type', tpl).innerText = ent.type;
+			$('.entity-type', tpl).innerText = ({person: "人物", creature: "生物", place: "地点", thing: "物品"})[ent.type] || ent.type;
 		}
 		$('.entity-stored', tpl).innerText = DateTime.fromISO(ent.stored).toLocaleString(DateTime.DATE_MED);
 		$('.select-entity', tpl).dataset.entityID = ent.id;
@@ -117,11 +117,11 @@ async function filterAndRenderEntitiesList() {
 			renderAttributes(attr2, $('.entity-attr2', tpl));
 		}
 
-		// show the "You" badge next to help identify self
+		// show the "你" badge next to help identify self
 		if (ent.id == owner.id) {
 			const badge = document.createElement('span');
 			badge.classList.add('badge', 'bg-purple-lt', 'ms-2');
-			badge.innerText = "You";
+			badge.innerText = "你";
 			$('.entity-name', tpl).append(badge);
 		}
 
@@ -218,7 +218,7 @@ on('click', '#confirm-merge-entities', async e => {
 
 	notify({
 		type: "success",
-		title: `${ids.length+1} entit${ids.length+1 == 1 ? "y" : "ies"} merged`,
+		title: `已合并 ${ids.length + 1} 个实体`,
 		duration: 2000
 	});
 	

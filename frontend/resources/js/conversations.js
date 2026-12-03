@@ -194,13 +194,13 @@ async function renderConversations() {
 				if (tooltipNames.length < maxTooltipNames) {
 					tooltipNames.push(display);
 				} else if (tooltipNames.length == maxTooltipNames) {
-					tooltipNames.push(`+${convo.entities.length-maxRenderNames-maxTooltipNames} more`);
+					tooltipNames.push(`另有 ${convo.entities.length-maxRenderNames-maxTooltipNames} 人`);
 					break;
 				}
 			}
 		}
 		if (convo.entities.length > maxRenderNames) {
-			renderNames.push(`<span title="${tooltipNames.join(", ")}">+${convo.entities.length-maxRenderNames} more</span>`);
+			renderNames.push(`<span title="${tooltipNames.join(", ")}">另有 ${convo.entities.length-maxRenderNames} 人</span>`);
 		}
 		$('.card-title', elem).innerHTML = renderNames.join(", ");
 

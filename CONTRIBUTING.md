@@ -1,22 +1,22 @@
-Contributing Guidelines
-=======================
+贡献指南
+========
 
-The project welcomes contributions!
+欢迎参与项目开发！
 
-Please note the following development values, goals, or priorities:
+请留意以下开发原则和目标。
 
-- **Please disclose the use of LLMs or "AI"; we prefer hand-written, human-understood code.** We understand if you want AI assistance, but we ask that you disclose the use of AI tools. It affects our code review. Given the human-centered nature of our project, we prefer hand-crafted contributions.
-- **Avoid dependencies unless they are really needed.** For example, we don't use testing frameworks for Go code because the `testing` package works just fine, even if it is a few more lines of code. Some dependencies are obviously needed given the scope of this application, but in general avoid adding new ones just because they're familiar or save a few lines of code.
-- **No build steps for the frontend.** The web UI should "just work" without needing extra compilation or external tools installed.
-- **No frontend JavaScript frameworks.** With a little bootstrapping, vanilla JS works very well. Please do not introduce any JS frameworks. Vendored JS libraries are OK if they provide essential functionality.
-- **No off-device compute.** All processing should happen locally; this includes multimedia transcodes/transforms, and any potential machine learning/so-called "AI" features, must be done solely on-device.
-- **Aim to cater to less technical audiences.** When it's mature, Timelinize should be usable by anyone with a computer at home, even if they don't know how to download, build, run, and read documentation for open source software. This includes finding it, downloading it, installing it, and using it.
-- **Documentation.** It's encouraged to spend focused energy on documenting the more permanent aspects of the application. This includes enhancing the code comments (especially godoc), the developer wiki, and the [website](https://github.com/timelinize/website). (The wiki and code comments are for developers; the website is the end-user documentation.)
+- **请说明是否使用了大语言模型或其他 AI 工具。我们更倾向于由人编写且作者理解的代码。** 可以使用 AI 辅助，但请在提交时说明，这会影响审查方式。项目以人的需求为中心，我们更倾向于由贡献者亲自编写的内容。
+- **仅在确有需要时引入依赖。** 例如，Go 的标准 `testing` 包已经足以完成测试，多写几行也无妨。应用的一部分功能确实需要外部依赖，但无需为了熟悉的用法或省几行代码而添加依赖。
+- **前端无需构建。** 网页界面应能直接打开，无需额外编译，也无需安装其他工具。
+- **前端使用原生 JavaScript。** 请勿引入 JavaScript 框架。确有必要的库可以随项目一起分发。
+- **数据处理在本机完成。** 多媒体转码、转换以及可能使用的机器学习或 AI 功能，都应在用户自己的设备上运行。
+- **照顾技术经验较少的用户。** 项目成熟后，家里有电脑的人都应该能找到、下载、安装和使用 Timelinize，无须自行构建或阅读开源项目文档。
+- **记录已经相对稳定的行为。** 欢迎完善代码注释，尤其是 Go 文档注释，以及开发者 Wiki 和用户文档。[项目网站](https://github.com/timelinize/website)
 
-Please understand if pull requests or issues are closed/rejected; as the project is still in early stages I may have strong opinions about its direction. It is nothing personal. Please open an issue to discuss new features/changes first, or significant patches that may take a lot of your time.
+项目还处于早期阶段，维护者可能对发展方向有不同看法，部分拉取请求或议题可能会被关闭或拒绝。在投入较多时间开发新功能或重大改动之前，请先开一个议题讨论。
 
-Thank you for contributing to the project!
+感谢参与！
 
-## Local development tips
+## 本地开发
 
-Our project is linted with [golangci-lint](https://golangci-lint.run/). You may find it a great time-saver to [integrate golangci-lint into your editor](https://golangci-lint.run/welcome/integrations/).
+项目使用 golangci-lint。将它集成到编辑器中，可以更早发现问题。[golangci-lint 编辑器集成指南](https://golangci-lint.run/welcome/integrations/)

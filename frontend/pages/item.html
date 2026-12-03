@@ -1,4 +1,4 @@
-<title>Item</title> <!-- TODO: use JS to change the title -->
+<title>条目</title> <!-- TODO: use JS to change the title -->
 <link rel="stylesheet" href="/resources/css/item.css">
 
 <!-- Page header -->
@@ -7,7 +7,7 @@
 		<div class="row g-2 align-items-center">
 			<div class="col">
 				<div class="page-pretitle">
-					Item
+					条目
 				</div>
 				<h2 class="page-title">
 					<span id="item-id"></span>
@@ -15,10 +15,10 @@
 			</div>
 			<div class="col-auto ms-auto">
 				<div class="btn-list">
-					<a class="btn btn-ghost-red disabled" title="Not yet implemented">
-						Delete
+					<a class="btn btn-ghost-red disabled" title="尚未实现">
+						删除
 					</a>
-					<a class="btn btn-outline disabled" title="Not yet implemented">
+					<a class="btn btn-outline disabled" title="尚未实现">
 						<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-edit"
 							width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
 							fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -28,7 +28,7 @@
 							</path>
 							<path d="M16 5l3 3"></path>
 						</svg>
-						Edit
+						编辑
 					</a>
 					<a id="download-item" class="btn btn-primary" target="_blank">
 						<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
@@ -40,7 +40,7 @@
 							<path d="M7 11l5 5l5 -5" />
 							<path d="M12 4l0 12" />
 						</svg>
-						Download
+						下载
 					</a>
 				</div>
 			</div>
@@ -61,14 +61,14 @@
 				</div>
 
 				<div id="related-items-container" class="mb-4 d-none">
-					<h3>Related Items</h3>
+					<h3>相关条目</h3>
 
 					<div id="related-items" class="row row-cards">
 
 					</div>
 				</div>
 
-				<h3 class="mt-3">Metadata</h3>
+				<h3 class="mt-3">元数据</h3>
 
 				<div class="card">
 					<div id="item-metadata" class="card-body datagrid">
@@ -122,26 +122,26 @@
 						</div>
 					</a>
 					<div id="related-entities" class="list-group list-group-flush list-group-hoverable d-none">
-						<div class="subheader px-3 py-2 mb-0 d-none" id="related-entities-sent-to">Sent to:</div>
+						<div class="subheader px-3 py-2 mb-0 d-none" id="related-entities-sent-to">收件人</div>
 						<!-- TODO: if wanting a sticky header in a scrollable container, for lots of recipients: <div class="list-group-header sticky-top">Sent to</div> -->
-						<div class="subheader px-3 py-2 mb-0 d-none" id="related-entities-included">In this <span id="item-type-label">item</span>:</div>
+						<div class="subheader px-3 py-2 mb-0 d-none" id="related-entities-included">此<span id="item-type-label">条目</span>包含</div>
 					</div>
 				</div>
 
 				<div class="card card-sm">
 					<div class="card-body">
-						<div class="card-title">Item origin</div>
+						<div class="card-title">条目来源</div>
 						<div>
-							<div class="subheader mb-2">Data source</div>
+							<div class="subheader mb-2">数据来源</div>
 							<span id="data-source-icon" class="avatar avatar-xs me-1 align-middle"></span>
 							<span id="data-source-title"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader">Name</div>
+							<div class="subheader">名称</div>
 							<span id="item-original-path"></span>
 						</div>
 						<div class="mt-3 d-none">
-							<div class="subheader mb-2">Original ID</div>
+							<div class="subheader mb-2">原始 ID</div>
 							<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-id"
 								width="24" height="24" viewBox="0 0 24 24" stroke-width="2"
 								stroke="currentColor" fill="none" stroke-linecap="round"
@@ -156,15 +156,15 @@
 							<span id="item-original-id"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Original Path</div>
+							<div class="subheader mb-2">原始路径</div>
 							<span id="item-original-location"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Intermediate Path</div>
+							<div class="subheader mb-2">中间路径</div>
 							<span id="item-intermediate-location"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Classification</div>
+							<div class="subheader mb-2">分类</div>
 							<span id="item-class-icon"></span>
 							<span id="item-class-label"></span>
 						</div>
@@ -177,21 +177,21 @@
 
 				<div class="card card-sm">
 					<div class="card-body">
-						<div class="card-title">Item details</div>
+						<div class="card-title">条目详情</div>
 						<div>
-							<div class="subheader mb-2">Size</div>
+							<div class="subheader mb-2">大小</div>
 							<span id="item-size"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Data type</div>
+							<div class="subheader mb-2">数据类型</div>
 							<span id="item-media-type"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Stored</div>
+							<div class="subheader mb-2">存储时间</div>
 							<span id="item-stored"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Coordinate</div>
+							<div class="subheader mb-2">坐标</div>
 							<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-world"
 								width="24" height="24" viewBox="0 0 24 24" stroke-width="2"
 								stroke="currentColor" fill="none" stroke-linecap="round"
@@ -206,11 +206,11 @@
 							<span id="item-coordinate"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Coordinate Uncertainty</div>
+							<div class="subheader mb-2">坐标误差</div>
 							<span id="item-coordinate-uncertainty"></span>
 						</div>
 						<div class="mt-3">
-							<div class="subheader mb-2">Elevation</div>
+							<div class="subheader mb-2">海拔</div>
 							<svg xmlns="http://www.w3.org/2000/svg"
 								class="icon icon-tabler icon-tabler-mountain" width="24" height="24"
 								viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none"
@@ -233,13 +233,13 @@
 
 <template id="tpl-motionpicture">
 	<div class="motionpic-controls">
-		<a title="Play motion picture" class="d-none icon-tabler-player-play">
+		<a title="播放动态照片" class="d-none icon-tabler-player-play">
 			<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="24" height="24"
 				viewBox="0 0 24 24" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round">
 				<path d="M3 3v20l16 -10z" stroke-width="3"></path>
 			</svg>
 		</a>
-		<a title="Show still photo" class="icon-tabler-player-pause">
+		<a title="显示静态照片" class="icon-tabler-player-pause">
 			<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler" width="24" height="24"
 				viewBox="0 0 24 24" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round">
 				<rect rx="1" y="4" x="3" height="16" width="6" stroke-width="2.5"></rect>

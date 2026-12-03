@@ -11,17 +11,19 @@ function advanceToPersonForm() {
 		<circle cx="12" cy="14" r="2"></circle>
 		<polyline points="14 4 14 8 8 8 8 4"></polyline>
 	</svg>
-	Save and continue`;
+	保存并继续`;
 
 	new TomSelect("[name=email]",{
 		persist: false,
 		create: true,
-		createOnBlur: true
+		createOnBlur: true,
+		render: tomSelectMessages
 	});
 	new TomSelect("[name=phone]",{
 		persist: false,
 		create: true,
-		createOnBlur: true
+		createOnBlur: true,
+		render: tomSelectMessages
 	});
 }
 
@@ -39,9 +41,9 @@ on('show.bs.modal', '#modal-timeline-folder', async event => {
 
 on('selection', '#modal-timeline-folder .file-picker', event => {
 	if (event.target.selected().length == 1) {
-		$('#select-timeline-folder').innerText = "Use Selected Folder";
+		$('#select-timeline-folder').innerText = "使用所选文件夹";
 	} else {
-		$('#select-timeline-folder').innerText = "Select This Folder";
+		$('#select-timeline-folder').innerText = "选择此文件夹";
 	}
 });
 
@@ -66,7 +68,7 @@ on('click', '#continue', async () => {
 			
 			// notify({
 			// 	type: "success",
-			// 	title: "Timeline opened",
+			// 	title: "时间线已打开",
 			// 	duration: 2000
 			// });
 
@@ -82,7 +84,7 @@ on('click', '#continue', async () => {
 
 			notify({
 				type: "success",
-				title: "Timeline opened",
+				title: "时间线已打开",
 				duration: 2000
 			});
 
@@ -148,7 +150,7 @@ on('click', '#continue', async () => {
 
 		notify({
 			type: "success",
-			title: "Profile saved",
+			title: "个人资料已保存",
 			duration: 2000
 		});
 	}
@@ -160,7 +162,7 @@ on('click', '#create-repo', async () => {
 		const repo = await openRepository(proposedPath, true);
 		notify({
 			type: "success",
-			title: "New timeline created!",
+			title: "新时间线已创建",
 			duration: 2000
 		});
 		emptyRepo = repo;

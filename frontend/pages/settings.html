@@ -1,4 +1,4 @@
-<title>Settings</title>
+<title>设置</title>
 <link rel="stylesheet" href="/resources/css/settings.css">
 
 <!-- Page header -->
@@ -7,7 +7,7 @@
 		<div class="row g-2 align-items-center">
 			<div class="col">
 				<h20 class="page-title">
-					Settings
+					设置
 				</h2>
 			</div>
 		</div>
@@ -21,15 +21,15 @@
 			<div class="row g-0">
 				<div class="col-12 col-md-3 border-end">
 					<div class="card-body settings-nav">
-						<h4 class="subheader">Application</h4>
+						<h4 class="subheader">应用</h4>
 						<div class="list-group list-group-transparent">
-							<a href="#general" class="list-group-item list-group-item-action active">General</a>
-							<a href="#demo-mode" class="list-group-item list-group-item-action">Demo Mode</a>
-							<a href="#advanced" class="list-group-item list-group-item-action">Advanced</a>
+							<a href="#general" class="list-group-item list-group-item-action active">常规</a>
+							<a href="#demo-mode" class="list-group-item list-group-item-action">演示模式</a>
+							<a href="#advanced" class="list-group-item list-group-item-action">高级</a>
 						</div>
-						<h4 class="subheader mt-4">Timeline</h4>
+						<h4 class="subheader mt-4">时间线</h4>
 						<div class="list-group list-group-transparent">
-							<a href="#data-source-options" class="list-group-item list-group-item-action">Data Source Options</a>
+							<a href="#data-source-options" class="list-group-item list-group-item-action">数据来源选项</a>
 						</div>
 					</div>
 				</div>
@@ -37,11 +37,11 @@
 					<div class="card-body">
 
 						<div id="general" class="settings-page d-none">
-							<h2 class="mb-4">General</h2>
+							<h2 class="mb-4">常规</h2>
 
-							<h3 class="card-title mt-4">Mapbox API Token</h3>
+							<h3 class="card-title mt-4">Mapbox API 令牌</h3>
 							<p class="card-subtitle">
-								Use your own <a href="https://account.mapbox.com/" target="_blank">Mapbox account</a> for increased availability. The free tier should suffice.
+								使用自己的 <a href="https://account.mapbox.com/" target="_blank">Mapbox 账户</a> 可提高服务可用性。免费套餐通常已足够。
 							</p>
 							<div class="row g-2">
 								<div class="col-auto">
@@ -51,51 +51,51 @@
 						</div>
 
 						<div id="demo-mode" class="settings-page d-none">
-							<h2 class="mb-4">Demo Mode</h2>
+							<h2 class="mb-4">演示模式</h2>
 
 							<p>
-								Demo mode obfuscates timeline data so it can be screenshotted, recorded, and shared without revealing personal information.
+								演示模式会对时间线数据脱敏，方便在截图、录屏或分享时保护个人信息。
 							</p>
 							<ul>
-								<li>Names, phone numbers, email addresses, and other personal attributes will be random.</li>
-								<li>Text content will be replaced with gibberish.</li>
-								<li>Images and videos will be blurred. (On-the-fly video transcoding may use more resources.)</li>
-								<li>Locations will <b>NOT</b> be obfuscated except for circles drawn below.</li>
-								<li>Dates and times are <b>NOT</b> obfuscated.</li>
-								<li>Obfuscated values are mapped consistently throughout your experience. In other words, a person's name will show as the same random name everywhere.</li>
+								<li>姓名、电话号码、电子邮件地址及其他个人属性会随机替换。</li>
+								<li>文本内容将替换为无意义的文字。</li>
+								<li>图片和视频会被模糊处理。实时视频转码可能会占用更多资源。</li>
+								<li>位于下方圆形范围之外的位置<b>不会</b>被脱敏。</li>
+								<li>日期和时间<b>不会</b>被脱敏。</li>
+								<li>脱敏结果在整个应用中保持一致。例如，同一个人的姓名在各处都会显示为同一个随机姓名。</li>
 							</ul>
 
-							<h3 class="card-title mt-4">Enable demo mode</h3>
+							<h3 class="card-title mt-4">启用演示模式</h3>
 							<label class="form-check form-switch form-switch-lg">
 								<input class="form-check-input" type="checkbox" id="demo-mode-enabled">
-								<span class="form-check-label form-check-label-on strong">Enabled</span>
-								<span class="form-check-label form-check-label-off strong">Disabled</span>
+								<span class="form-check-label form-check-label-on strong">已启用</span>
+								<span class="form-check-label form-check-label-off strong">已禁用</span>
 							</label>
 
 							<hr>
 
-							<h3 class="card-title mt-4">Data file names</h3>
+							<h3 class="card-title mt-4">数据文件名</h3>
 							<p class="card-subtitle">
-								When enabled, the names of data files will be obfuscated. However, these filenames are seldom displayed, and this prevents content from those files from loading. This option is primarily useful when viewing the streaming progress of an import job.
+								启用后，数据文件名将被脱敏，文件内容也将无法加载。这些文件名平时很少显示，此选项主要用于实时查看导入任务进度。
 							</p>
 							<label class="form-check">
 								<input class="form-check-input" type="checkbox" id="data-file-names">
-								<span class="form-check-label">Obfuscate file names</span>
+								<span class="form-check-label">隐藏真实文件名</span>
 							</label>
 
 							<hr>
 
-							<h3 class="card-title mt-4">Locations</h3>
+							<h3 class="card-title mt-4">位置</h3>
 							<p class="card-subtitle">
-								Obscuring location data is nuanced. Locations are obfuscated within selected radii (circles) because obfuscating all location data indiscrimately makes map data incomprehensible. Instead, location data within selected circles will be shifted by an offset, and then a random delta will be applied. This combination makes it difficult to determine the secret centroid while also mitigating <dfn data-bs-toggle="tooltip" data-bs-placement="top" title="If data points remain in the same positions relative to each other, they can be translated over the map until underlying map features (like roads) match the pattern. To prevent this, data points are each shifted randomly.">overlay attacks</dfn> which recover the true coordinates.
+								对所有坐标脱敏会使地图难以理解，因此仅处理所选圆形范围内的坐标。系统先对范围内的坐标应用统一偏移，再给每个点添加随机偏移。这能降低中心点被反推的可能性，同时防范通过图案 <dfn data-bs-toggle="tooltip" data-bs-placement="top" title="如果数据点的相对位置保持不变，就可以在地图上平移这些点，直至图案与道路等地物重合。因此，系统会对每个数据点施加随机偏移。">叠加还原</dfn> 真实坐标。
 							</p>
 							<p>
-								Click the <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-circle-plus-2 thicker">
+								点击 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-circle-plus-2 thicker">
 									<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
 									<path d="M20.985 12.522a9 9 0 1 0 -8.475 8.464"></path>
 									<path d="M16 19h6"></path>
 									<path d="M19 16v6"></path>
-								</svg> button and then click-and-drag on the map to draw a circle around a point, starting with the center of the circle, until the circle is large enough to provide sufficient misdirection. Then give each circle a description for your own convenience.
+								</svg> 按钮后，在地图上从圆心处按住鼠标并拖动，画出足够大的圆来隐藏真实位置。可为每个圆添加描述，方便日后辨认。
 							</p>
 
 
@@ -115,11 +115,11 @@
 
 
 						<div id="advanced" class="settings-page d-none">
-							<h2 class="mb-4">Advanced</h2>
+							<h2 class="mb-4">高级</h2>
 
-							<h3 class="card-title mt-4">Server address</h3>
+							<h3 class="card-title mt-4">服务器地址</h3>
 							<p class="card-subtitle">
-								The address for the server to listen on.
+								服务器监听的地址。
 							</p>
 							<div class="row g-2">
 								<div class="col-auto">
@@ -127,14 +127,14 @@
 								</div>
 								<div class="col-auto">
 									<a href="#" class="btn">
-										Change
+										更改
 									</a>
 								</div>
 							</div>
 
-							<h3 class="card-title mt-4">Frontend directory</h3>
+							<h3 class="card-title mt-4">前端目录</h3>
 							<p class="card-subtitle">
-								If set, serves this website from a folder on disk instead of the file system embedded into the application binary. Useful for development.
+								设置后，将从磁盘上的指定目录加载此网站。开发时可用此方式替换应用程序内嵌的前端文件。
 							</p>
 							<div class="row g-2">
 								<div class="col-auto">
@@ -144,9 +144,9 @@
 						</div>
 
 						<div id="data-source-options" class="settings-page d-none">
-							<h2 class="mb-4">Data Source Options</h2>
+							<h2 class="mb-4">数据来源选项</h2>
 
-							WIP
+							开发中
 							
 						</div>
 
@@ -154,10 +154,10 @@
 					<div class="card-footer bg-transparent mt-auto">
 						<div class="btn-list justify-content-end">
 							<a class="btn">
-								Cancel
+								取消
 							</a>
 							<a class="btn btn-primary" id="submit-settings">
-								Save
+								保存
 							</a>
 						</div>
 					</div>
@@ -169,13 +169,13 @@
 
 <template id="tpl-secret-location">
 	<div class="list-group-item secret-location">
-		<input type="text" class="form-control mb-2 secret-location-name" placeholder="Description">
+		<input type="text" class="form-control mb-2 secret-location-name" placeholder="描述">
 		<div class="my-1">
-			<svg title="Center" xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-map-pin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></svg>
+			<svg title="中心" xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-map-pin"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /><path d="M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z" /></svg>
 			<span class="secret-location-coords"></span>
 		</div>
 		<div class="mt-1">
-			<svg title="Radius" xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-line"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M7.5 16.5l9 -9" /></svg>
+			<svg title="半径" xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-line"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M6 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M18 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M7.5 16.5l9 -9" /></svg>
 			<span class="secret-location-radius"></span>
 		</div>
 	</div>

@@ -50,7 +50,7 @@ function updateActiveJobStats() {
 		const chartContainer = $(`#throughput-chart-container.job-id-${jobID}`);
 		if (chartContainer) {
 			// this element shows the mean throughput over the entire chart data
-			$('.throughput-rate', chartContainer).innerText = (chartData.reduce((sum, elem) => sum+elem.value[1], 0) / chartData.length).toLocaleString([], {minimumFractionDigits: 1, maximumFractionDigits: 1});
+			$('.throughput-rate', chartContainer).innerText = (chartData.reduce((sum, elem) => sum+elem.value[1], 0) / chartData.length).toLocaleString(appLocale, {minimumFractionDigits: 1, maximumFractionDigits: 1});
 			$('#chart-active-job-throughput', chartContainer).chart?.setOption({
 				series: stats.chartSeries,
 				xAxis: {
@@ -116,7 +116,7 @@ function assignJobElements(containerElem, job) {
 
 function jobProgressUpdate(job) {
 	// update live job stats (for charts, etc)
-	const seriesName = "Graphs"; // TODO: customize per job type
+	const seriesName = "数据图"; // TODO: customize per job type
 	if (!tlz.jobStats[job.id]) {
 		// TODO: When to clear out the job stats? save to localStorage or anything for future reference?
 		tlz.jobStats[job.id] = {
@@ -149,10 +149,10 @@ function jobProgressUpdate(job) {
 	if (job.type == "import")
 	{
 		for (const elem of $$(`.job-title.job-id-${job.id}`)) {
-			elem.innerText = "Import job";
+			elem.innerText = "导入任务";
 		}
 		for (const elem of $$(`.job-name.job-id-${job.id}`)) {
-			elem.innerText = "Import";
+			elem.innerText = "导入";
 		}
 		for (const elem of $$(`.job-icon.job-id-${job.id}`)) {
 			elem.innerHTML = `
@@ -171,10 +171,10 @@ function jobProgressUpdate(job) {
 	else if (job.type == "thumbnails")
 	{
 		for (const elem of $$(`.job-title.job-id-${job.id}`)) {
-			elem.innerText = "Generate thumbnails";
+			elem.innerText = "生成缩略图";
 		}
 		for (const elem of $$(`.job-name.job-id-${job.id}`)) {
-			elem.innerText = "Thumbnails";
+			elem.innerText = "缩略图";
 		}
 		for (const elem of $$(`.job-icon.job-id-${job.id}`)) {
 			elem.innerHTML = `
@@ -195,10 +195,10 @@ function jobProgressUpdate(job) {
 	else if (job.type == "embeddings")
 	{
 		for (const elem of $$(`.job-title.job-id-${job.id}`)) {
-			elem.innerText = "Generate embeddings";
+			elem.innerText = "生成语义向量";
 		}
 		for (const elem of $$(`.job-name.job-id-${job.id}`)) {
-			elem.innerText = "Embeddings";
+			elem.innerText = "语义向量";
 		}
 		for (const elem of $$(`.job-icon.job-id-${job.id}`)) {
 			elem.innerHTML = `
@@ -225,15 +225,15 @@ function jobProgressUpdate(job) {
 			elem.classList.add('status-secondary', 'status-dot-animated');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = "Queued";
+			elem.innerText = "排队中";
 			elem.classList.add("text-secondary");
 			elem.classList.remove('text-azure', 'text-orange', 'text-red', 'text-green');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
 			if (job.start) {
-				elem.innerText = "Starting";
+				elem.innerText = "正在启动";
 			} else {
-				elem.innerText = "Created";
+				elem.innerText = "创建时间";
 			}
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
@@ -276,12 +276,12 @@ function jobProgressUpdate(job) {
 			elem.classList.remove('status-azure', 'status-secondary', 'status-orange', 'status-red');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = "Running";
+			elem.innerText = "运行中";
 			elem.classList.add("text-green");
 			elem.classList.remove('text-azure', 'text-orange', 'text-red', 'text-secondary');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
-			elem.innerText = "Started";
+			elem.innerText = "开始时间";
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
 			setDynamicTimestamp(elem, job.start);
@@ -322,12 +322,12 @@ function jobProgressUpdate(job) {
 			elem.classList.remove('status-azure', 'status-secondary', 'status-orange', 'status-dot-animated');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = "Completed";
+			elem.innerText = "已完成";
 			elem.classList.add("text-green");
 			elem.classList.remove('text-azure', 'text-orange', 'text-red', 'text-secondary');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
-			elem.innerText = "Finished";
+			elem.innerText = "完成时间";
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
 			setDynamicTimestamp(elem, job.ended);
@@ -371,12 +371,12 @@ function jobProgressUpdate(job) {
 			elem.classList.remove('status-green', 'status-orange', 'status-red');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = "Paused";
+			elem.innerText = "已暂停";
 			elem.classList.add('text-azure');
 			elem.classList.remove('text-green', 'text-orange', 'text-red', 'text-secondary');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
-			elem.innerText = "Paused";
+			elem.innerText = "已暂停";
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
 			setDynamicTimestamp(elem, job.updated);
@@ -414,12 +414,12 @@ function jobProgressUpdate(job) {
 			elem.classList.remove('status-green', 'status-azure', 'status-dot-animated');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = job.state == "aborted" ? "Aborted" : "Interrupted";
+			elem.innerText = job.state == "aborted" ? "已取消" : "已中断";
 			elem.classList.add("text-orange");
 			elem.classList.remove('text-green', 'text-azure', 'text-secondary');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
-			elem.innerText = "Ended";
+			elem.innerText = "结束时间";
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
 			setDynamicTimestamp(elem, job.ended);
@@ -465,12 +465,12 @@ function jobProgressUpdate(job) {
 			elem.classList.remove('status-green', 'status-azure', 'status-orange', 'status-dot-animated');
 		}
 		for (const elem of $$(`.job-status.job-id-${job.id}`)) {
-			elem.innerText = "Failed";
+			elem.innerText = "失败";
 			elem.classList.add('text-red');
 			elem.classList.remove('text-green', 'text-azure', 'text-secondary');
 		}
 		for (const elem of $$(`.job-time-basis.job-id-${job.id}`)) {
-			elem.innerText = "Ended";
+			elem.innerText = "结束时间";
 		}
 		for (const elem of $$(`.job-time.job-id-${job.id}`)) {
 			setDynamicTimestamp(elem, job.ended);
@@ -521,13 +521,13 @@ function jobProgressUpdate(job) {
 		}
 		if (job.progress != null) {
 			for (const elem of $$(`.job-progress-text.job-id-${job.id}`)) {
-				elem.innerText = job.progress.toLocaleString();
+				elem.innerText = job.progress.toLocaleString(appLocale);
 			}
 		}
 		for (const elem of $$(`.job-progress-text-detailed.job-id-${job.id}`)) {
 			if (job.progress != null) {
-				const total = job.state == "succeeded" ? job.progress.toLocaleString() : "?";
-				elem.innerText = `${job.progress.toLocaleString()} / ${total}`;
+				const total = job.state == "succeeded" ? job.progress.toLocaleString(appLocale) : "?";
+				elem.innerText = `${job.progress.toLocaleString(appLocale)} / ${total}`;
 			}
 		}
 	}
@@ -544,15 +544,33 @@ function jobProgressUpdate(job) {
 		}
 		for (const elem of $$(`.job-progress-text-detailed.job-id-${job.id}`)) {
 			const progress = job.progress || 0;
-			elem.innerText = `${progress.toLocaleString()}/${job.total.toLocaleString()}`;
+			elem.innerText = `${progress.toLocaleString(appLocale)}/${job.total.toLocaleString(appLocale)}`;
 		}
 	}
 
 	// message
 	for (const elem of $$(`.job-message.job-id-${job.id}`)) {
-		elem.innerText = job.message || "";
+		elem.innerText = formatJobMessage(job);
 	}
 }
+
+function formatJobMessage(job) {
+	const message = job.message || "";
+	if (job.type === "import") {
+		if (message === "Estimating total import size") {
+			return "正在估算导入总量";
+		}
+		const prefix = "Importing ";
+		if (message.startsWith(prefix)) {
+			return `正在导入 ${message.slice(prefix.length)}`;
+		}
+	}
+	if (job.type === "thumbnails" && message === "Estimating total job size") {
+		return "正在估算任务总量";
+	}
+	return message;
+}
+
 
 
 ////////////////////////////////////
@@ -572,7 +590,7 @@ on('click', '.cancel-job', async e => {
 			textElem = elem;
 		}
 		textElem.dataset.startingText = textElem.innerText;
-		textElem.innerText = "Canceling...";
+		textElem.innerText = "正在取消…";
 	}
 
 	await app.CancelJobs(tlz.openRepos[0].instance_id, [jobID]);
@@ -599,7 +617,7 @@ on('click', '.pause-job', async e => {
 			textElem = elem;
 		}
 		textElem.dataset.startingText = textElem.innerText;
-		textElem.innerText = "Pausing...";
+		textElem.innerText = "正在暂停…";
 	}
 
 	await app.PauseJob(tlz.openRepos[0].instance_id, jobID);
@@ -627,7 +645,7 @@ on('click', '.unpause-job', async e => {
 			textElem = elem;
 		}
 		textElem.dataset.startingText = textElem.textContent;
-		textElem.textContent = "Resuming...";
+		textElem.textContent = "正在继续…";
 	}
 
 	await app.UnpauseJob(tlz.openRepos[0].instance_id, jobID);
@@ -660,7 +678,7 @@ on('click', '.start-job', async e => {
 			textElem = elem;
 		}
 		textElem.dataset.startingText = textElem.innerText;
-		textElem.innerText = "Starting...";
+		textElem.innerText = "正在启动…";
 	}
 
 	await app.StartJob(tlz.openRepos[0].instance_id, jobID, false);
@@ -691,7 +709,7 @@ on('click', '.restart-job', async e => {
 			textElem = elem;
 		}
 		textElem.dataset.startingText = textElem.innerText;
-		textElem.innerText = "Restarting...";
+		textElem.innerText = "正在重新启动…";
 	}
 
 	await app.StartJob(tlz.openRepos[0].instance_id, jobID, true);

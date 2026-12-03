@@ -5,7 +5,7 @@ const entityTypes = {
 			<circle cx="12" cy="7" r="4"></circle>
 			<path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path>
 		</svg>
-		Person
+		人物
 	`,
 	creature: `
 		<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-paw me-2" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -16,7 +16,7 @@ const entityTypes = {
 			<path d="M16.456 6.733c.214 -1.376 -.375 -2.594 -1.32 -2.722a1.164 1.164 0 0 0 -.162 -.011c-.885 0 -1.728 .97 -1.93 2.267c-.214 1.376 .375 2.594 1.32 2.722c.054 .007 .108 .011 .162 .011c.885 0 1.73 -.974 1.93 -2.267z"></path>
 			<path d="M5.69 12.918c.816 -.352 1.054 -1.719 .536 -3.052c-.436 -1.124 -1.271 -1.866 -2.009 -1.866c-.14 0 -.277 .027 -.407 .082c-.816 .352 -1.054 1.719 -.536 3.052c.436 1.124 1.271 1.866 2.009 1.866c.14 0 .277 -.027 .407 -.082z"></path>
 		</svg>
-		Creature
+		生物
 	`
 };
 
@@ -40,7 +40,7 @@ async function entityPageMain() {
 	$('#entity-id').innerText = ent.id;
 	$('#entity-type').innerHTML = entityTypes[ent.type];
 	$('#picture').innerHTML = avatar(true, ent, 'avatar-xxl');
-	$('#name').innerText = ent.name || "Unknown";
+	$('#name').innerText = ent.name || "未知";
 
 	for (const attr of ent.attributes) {
 		if (attr.name == "birth_date") {
@@ -87,11 +87,11 @@ async function entityPageMain() {
 		}
 	}
 
-	// show the "You" badge next to help identify self
+	// show the "你" badge next to help identify self
 	if (ent.id == owner.id) {
 		const badge = document.createElement('span');
 		badge.classList.add('badge', 'bg-purple-lt', 'ms-2');
-		badge.innerText = "You";
+		badge.innerText = "你";
 		$('#name').append(badge);
 	}
 
@@ -101,7 +101,7 @@ async function entityPageMain() {
 		only_total: true,
 		flat: true
 	}).then(result => {
-		$('#num-items').innerText = `${result.total.toLocaleString()} items`;
+		$('#num-items').innerText = `${result.total.toLocaleString(appLocale)} 个条目`;
 	});
 
 
@@ -129,11 +129,11 @@ async function entityPageMain() {
 	// console.log("TOTAL DATA:", totalData);
 
 
-	$('#chart').chart = echarts.init($('#chart'));
+	$('#chart').chart = echarts.init($('#chart'), null, {locale: 'ZH'});
 
 	let option = {
 		title: {
-			text: 'Items by Attribute Over Time'
+			text: '按属性查看条目随时间的变化'
 		},
 		grid: {
 			top: 80,

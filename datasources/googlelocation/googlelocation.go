@@ -43,7 +43,7 @@ func init() {
 		Name:            "google_location",
 		Title:           "Google Location History",
 		Icon:            "google_location.svg",
-		Description:     "A Google Takeout archive containing location history data.",
+		Description:     "包含位置记录的 Google Takeout 归档文件。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

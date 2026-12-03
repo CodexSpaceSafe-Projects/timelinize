@@ -311,7 +311,7 @@ function makeMarker(repo, mapItem) {
 			$('.map-preview-timestamp', containerEl).innerText += `–${mapItem.timespan.toLocaleString(DateTime.DATETIME_FULL)} (${betterToHuman(mapItem.timespan.diff(mapItem.timestamp))})`;
 		}
 		if (mapItem.item?.metadata?.['Cluster size']) {
-			$('.map-preview-meta', containerEl).innerHTML = `<b>Cluster size:</b> ${mapItem.item?.metadata?.['Cluster size']}`;
+			$('.map-preview-meta', containerEl).innerHTML = `<b>聚合点数：</b> ${mapItem.item?.metadata?.['Cluster size']}`;
 		}
 		containerEl.append(previewEl);
 

@@ -11,92 +11,82 @@
 &nbsp;
 [![Discord](https://dcbadge.limes.pink/api/server/C9dCnTW6qV?style=flat-square)](https://discord.gg/C9dCnTW6qV)
 
-Organize your photos & videos, chats & messages, location history, social media content, contacts, and more into a single cohesive timeline on your own computer where you can keep them alive and own them forever.
+将照片和视频、聊天和消息、位置记录、社交媒体内容、联系人等资料整理到自己电脑上的一条时间线中，长期保存并掌握自己的数据。
 
-Timelinize lets you import your data from practically anywhere: your computer, phone, online accounts, GPS-enabled radios, various apps and programs, contact lists, cameras, and more.
+Timelinize 几乎可以从任何地方导入数据，包括电脑、手机、在线账户、支持 GPS 的设备、各类应用、联系人列表和相机。
 
-**[Join our Discord](https://discord.gg/C9dCnTW6qV)** to discuss!
+欢迎[加入 Discord](https://discord.gg/C9dCnTW6qV) 交流。
 
+> [!TIP]
+> 截图和视频中的时间线使用真实数据，并开启了**演示模式**。演示模式会模糊图片、随机替换姓名和其他标识，并隐藏部分真实位置。你的时间线会显示实际数据。
 
-> [!TIP]  
-> Screenshots and videos here portray real timelines containing real data in **demo mode**, which obfuscates the sensitive information. Images are blurred, names and other identifiers are replaced with random data, and some locations are faked. Your timeline will show the real data.
+## 视频
 
-## Videos
+**90 秒介绍**
 
-**90 second intro:**
+[![Timelinize 简介](https://img.youtube.com/vi/B7h_oYAZQbo/0.jpg)](https://www.youtube.com/watch?v=B7h_oYAZQbo)
 
-[![Timelinize Intro](https://img.youtube.com/vi/B7h_oYAZQbo/0.jpg)](https://www.youtube.com/watch?v=B7h_oYAZQbo)
+**30 分钟功能导览**
 
-**30 minute tour:**
+[![Timelinize 功能导览](https://img.youtube.com/vi/VRhtEjz6hws/0.jpg)](https://www.youtube.com/watch?v=VRhtEjz6hws)
 
-[![Timelinize Tour](https://img.youtube.com/vi/VRhtEjz6hws/0.jpg)](https://www.youtube.com/watch?v=VRhtEjz6hws)
+## 截图
 
-
-
-## Screenshots
-
-> [!NOTE]  
-> The UI is still evolving, so these screenshots are outdated, but they give you the idea.
+> [!NOTE]
+> 界面仍在开发中。以下截图来自较早的版本，可用于了解各项功能。
 
 |  |  |
 | ---- | ---- |
-![WIP Dashboard](https://github.com/user-attachments/assets/293cbe57-ac75-4c4b-b78a-b75f6d442d99) WIP dashboard. **Very** WIP. The bubble chart is particularly interesting as it shows you what kinds of data are most common at which times of day throughout the years. | ![Timeline view](https://github.com/user-attachments/assets/01f808c4-7b0e-4ad0-b12a-6398f6321272) The classic timeline view is a combination of all data grouped by types and time segments for reconstructing a day or other custom time period.
-![Item view](https://github.com/user-attachments/assets/41f5671c-df85-4af5-9f67-6358e7489442) Viewing an item shows all the information about it, regardless of type: text, photo, live photo, video, location, etc. | ![File picker](https://github.com/user-attachments/assets/ecf2482e-58a5-434f-a0d2-f9b1274af106) I had to make a custom file picker since browser APIs are too limiting. This is how you'll import most of your data into your timeline, but this flow is being revised soon.
-![3D map](https://github.com/user-attachments/assets/051031c1-0659-4388-b01f-475bb4d24490) The large map view is capable of 3D exploration, showing your memories right where they happened with a color-coded path that represents time. | ![Map showing non-geolocated data](https://github.com/user-attachments/assets/7ddbe3cd-4bdc-4d3a-be92-d9c41e29ee1b) Because Timelinize is entity-aware and supports multiple data sources, it can show data on a map even if it doesn't have geolocation information. That's what the gray dots or pins represent. In this example, a text message was received while at church, even though it doesn't have any geolocation info associated with it directly.
-![Entities](https://github.com/user-attachments/assets/832c6bce-029c-4abf-943e-84253458a9f7) Timelinize treats entities (people, pets/animals, organizations, etc.) as first-class data points which you can filter and organize. | ![Merge entities](https://github.com/user-attachments/assets/932259b1-fc1d-40bc-b27d-a58e37537c4c) Timelinize will automatically recognize the same entity across data sources with enough information, but if it isn't possible automatically, you can manually merge entities with a click.
-![Conversations](https://github.com/user-attachments/assets/0973df3c-eba9-49b8-b369-0e44f4120c37) Conversations are aggregated across data sources that have messaging capabilities. They become emergent from the database by querying relationships between items and entities. | ![Conversation view](https://github.com/user-attachments/assets/62ece383-6702-47ed-8f11-6c95af0cc3de) In this conversation view, you can see messages exchanged with this person across both Facebook and SMS/text message are displayed together. Reactions are also supported.
-![Gallery](https://github.com/user-attachments/assets/fe89db8e-66b1-4854-9d47-a774bf20961f) A gallery displays photos and videos, but not just those in your photo library: it includes pictures and memes sent via messages, photos and videos uploaded to social media, and any other photos/videos in your data. You can always filter to drill down.
+| ![开发中的概览](https://github.com/user-attachments/assets/293cbe57-ac75-4c4b-b78a-b75f6d442d99) 概览中的气泡图显示，多年来哪些数据来源在一天的各个时段最活跃。 | ![时间线](https://github.com/user-attachments/assets/01f808c4-7b0e-4ad0-b12a-6398f6321272) 时间线按类型和时段对资料分组，便于回顾某一天或自定义的时间范围。 |
+| ![条目详情](https://github.com/user-attachments/assets/41f5671c-df85-4af5-9f67-6358e7489442) 查看文本、照片、实况照片、视频、位置等各类条目的详细信息。 | ![文件选择器](https://github.com/user-attachments/assets/ecf2482e-58a5-434f-a0d2-f9b1274af106) 受浏览器 API 限制，应用使用自带的文件选择器。大部分数据可以通过它导入。此流程仍在完善。 |
+| ![三维地图](https://github.com/user-attachments/assets/051031c1-0659-4388-b01f-475bb4d24490) 在三维地图上回顾事件发生的地点。轨迹颜色表示时间。 | ![地图上没有直接坐标的条目](https://github.com/user-attachments/assets/7ddbe3cd-4bdc-4d3a-be92-d9c41e29ee1b) Timelinize 可以通过实体关联多个来源，把没有直接坐标的条目显示在地图上，以灰色点或图钉标记。图中展示的是在教堂收到的一条短信。 |
+| ![实体](https://github.com/user-attachments/assets/832c6bce-029c-4abf-943e-84253458a9f7) 人物、宠物、组织等实体均可筛选和整理。 | ![合并实体](https://github.com/user-attachments/assets/932259b1-fc1d-40bc-b27d-a58e37537c4c) 信息足够时，应用会识别不同来源中的同一实体。也可以手动合并。 |
+| ![对话](https://github.com/user-attachments/assets/0973df3c-eba9-49b8-b369-0e44f4120c37) 应用根据条目与实体之间的关系，汇总不同来源的对话。 | ![对话详情](https://github.com/user-attachments/assets/62ece383-6702-47ed-8f11-6c95af0cc3de) 在同一个对话中查看与某人往来的 Facebook 消息和短信，也可以查看表情回应。 |
+| ![相册](https://github.com/user-attachments/assets/fe89db8e-66b1-4854-9d47-a774bf20961f) 浏览和筛选来自照片图库、聊天消息、社交媒体等来源的图片和视频。 | |
 
+## 使用流程
 
-## How it works
-
-1. **[Obtain your data.](https://timelinize.com/docs/data-preparation)** This usually involves exporting your data from apps, online accounts, or devices. For example, requesting an archive from Google Takeout. (Apple iCloud, Facebook, Twitter/X, Strava, Instagram, etc. all offer similar functionality for GDPR compliance.) Do this early/soon, because some services take days to provide your data.
-2. **Import your data using Timelinize.** You don't need to extract or decompress .tar or .zip archives; Timelinize will attempt to recognize your data in its original format and folder structure. All the data you import is indexed in a SQLite database and stored on disk organized by date -- no obfuscation or proprietary formats; you can simply browse your files if you wish.
-3. **Explore and organize!** Timelinize has a UI that portrays data using various projections and filters. It can recall moments from your past and help you view your life more comprehensively. (It's a great living family history tool.)
-4. **Repeat steps 1-3 as often as desired.** Timelinize will skip any existing data that is the same and only import new content. You could do this every few weeks or months for busy accounts that are most important to you.
+1. **获取数据。** 从应用、在线账户或设备导出自己的数据，例如从 Google Takeout 申请归档。Apple iCloud、Facebook、Twitter/X、Strava 和 Instagram 等服务也提供类似的导出功能，以满足 GDPR 的要求。部分服务需要几天才能生成归档，建议提前申请。[数据准备指南](https://timelinize.com/docs/data-preparation)
+2. **用 Timelinize 导入数据。** 保留原始格式和目录结构即可。应用可尝试识别无需预先解压的 `.tar` 和 `.zip` 归档。导入的数据由 SQLite 数据库索引，文件按日期存放在磁盘上，可以直接浏览。
+3. **浏览和整理。** 使用不同视图和筛选条件回顾过去的时刻，整理个人或家庭历史。
+4. **按需重复以上步骤。** Timelinize 会跳过相同的已有数据，仅导入新内容。可以每隔几周或几个月更新重要账户的数据。
 
 > [!CAUTION]
-> Timelinize is in active development and is still  unstable. The schema is still changing, necessitating starting over from a clean slate when updating. Always keep your original source data. Expect to delete and recreate your timelines as you upgrade to new versions/builds.
+> Timelinize 仍在积极开发，稳定性有限。数据库结构还在变化，升级后可能需要重新创建时间线。请保留原始数据。
 
-## Download and run
+## 下载和运行
 
-Download the [latest release](https://github.com/timelinize/timelinize/releases/latest) for your platform.
+下载适用于你的平台的[最新版本](https://github.com/timelinize/timelinize/releases/latest)。
 
-See the website for [installation instructions](https://timelinize.com/docs/install).
+安装方式见[安装指南](https://timelinize.com/docs/install)。
 
-## Develop
+## 开发
 
-See our [project wiki](https://github.com/timelinize/timelinize/wiki/) for instructions on [compiling from source](https://github.com/timelinize/timelinize/wiki/Develop).
+源代码编译步骤见[项目 Wiki 的开发指南](https://github.com/timelinize/timelinize/wiki/Develop)。
 
+## 命令行界面
 
-## Command line interface
+Timelinize 的 HTTP API 和命令行界面使用相同的命令。代码新增 HTTP API 端点时，命令行也会自动提供相应命令。
 
-Timelinize has a symmetric HTTP API and CLI. When an HTTP API endpoint is created in the code, it automatically adds to the command line as well.
-
-Run `timelinize help` (or `go run main.go help` if you're running from source) to view the list of commands, which are also HTTP endpoints. JSON or form inputs are converted to command line args/flags that represent the JSON schema or form fields.
+执行 `timelinize help` 查看命令列表。从源码运行时，可以执行 `go run main.go help`。JSON 或表单字段对应命令行参数和选项。
 
 <!-- <details>
 
-<summary>Wails UI info (no longer used)</summary>
+<summary>Wails 界面信息（已停用）</summary>
 
-## Wails v2 (native GUI) info
+## Wails v2 原生界面
 
-The last commit that used Wails (v2) was b9b80838b2b92501139f2f0c5fab63921a7e6502.
-That can be used as a reference if we ever switch back to Wails. The last working
-commit that had Wails that was released as a dev preview was
-bcb0f732e01e5b0e34a142a35b658a1f328c4c6d.
+最后一个使用 Wails（v2）的提交是 b9b80838b2b92501139f2f0c5fab63921a7e6502，可供未来切回时参考。
+最后一个可以运行并发布为开发预览版的 Wails 提交是 bcb0f732e01e5b0e34a142a35b658a1f328c4c6d。
 
-In July-August 2023 we transitioned away from Wails and went to a client/server
-model for stability and flexibility. Wails itself was great, the main problem
-was the poor performance of Webkit2GTK, even on Mac it was pretty bad (frequent
-crashes).
+2023 年 7 至 8 月，为提高稳定性和灵活性，项目从 Wails 切换到了客户端与服务器架构。
+Wails 本身表现不错，主要问题在于 Webkit2GTK 性能不佳，在 Mac 上也频繁崩溃。
 
-The instructions below are preserved here for reference in case that comes
-in handy, though the commits above also have this in their READMEs:
+以下说明留作参考，对应提交的 README 中也有这些内容。
 
-### Development
+### 开发
 
-Run commands in the project root:
+在项目根目录运行以下命令。
 
 #### Linux, macOS
 
@@ -110,7 +100,7 @@ $ wails dev
 $env:CC="zig cc"; $env:CXX="zig c++"; wails dev
 ```
 
-Or, if cross-compiling:
+交叉编译时运行以下命令。
 
 ```powershell
 > $env:CC="zig cc -target x86_64-windows"; $env:CXX="zig c++ -target x86_64-windows"; wails dev
@@ -118,49 +108,45 @@ Or, if cross-compiling:
 
 </details> -->
 
-## Setup Development Environment
-Dev Container setup is provided for easy development using GitHub Codespaces or Visual Studio Code with the DevContainers extension.
+## 配置开发环境
 
-### Getting started with VSCode
-1. Make sure you have the following installed:
+可使用 GitHub Codespaces，或通过 Visual Studio Code 的 Dev Containers 扩展使用项目自带的开发容器。
 
-	- [Docker](https://www.docker.com/)
-	- [DevContainers for VSCode](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+### 在 VS Code 中开始开发
 
-2. Open this project in VSCode
-3. Go to the __Remote Explorer__ on Activity Bar
-4. Click on __New Dev Container (+)__
-5. Click on __Open Current Folder in Container__
+1. 安装 [Docker](https://www.docker.com/) 和 [VS Code 的 Dev Containers 扩展](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)。
+2. 在 VS Code 中打开此项目。
+3. 从活动栏打开**远程资源管理器**。
+4. 点击**新建开发容器（+）**。
+5. 选择**在容器中打开当前文件夹**。
 
-This sets up a docker container with all the dependencies required for building this project. You can get started with contributing quickly.
+这会启动一个包含构建所需依赖的 Docker 容器。
 
+## 项目动机与愿景
 
-## Motivation and vision
+长期规划见[标有 `long-term 🔭` 的议题](https://github.com/timelinize/timelinize/issues?q=is%3Aissue%20label%3A%22long-term%20%F0%9F%94%AD%22)。
 
-(For roadmap, see [issues tagged `long-term 🔭`](https://github.com/timelinize/timelinize/issues?q=is%3Aissue%20label%3A%22long-term%20%F0%9F%94%AD%22).)
+我开始做这个项目有两个原因，也因此愿意投入许多晚间和周末的时间。
 
-The motivation for this project is two-fold. Both press upon me with a sense of urgency, which is why I dedicated some nights and weekends to work on this.
+1. 我和亲人都很看重与家人的联系，无论他们还在世，还是已经离开。我想了解前辈们在意什么，在哪里生活、旅行和度过时光，学到了什么，又经历了怎样的艰难。世界和家乡发生的大事，乃至天气，怎样影响了他们？他们希望后人记住什么？许多问题只有他们亲自记录下来才有答案。如今，我们自己的生活已经留下很多资料。现在就可以从不同来源收集它们，为家人整理一条详实的生活时间线，也可以留给自己日后回顾。
+2. 我们的生活留下了比以往更多的数字记录，但记录本身也更加容易消失。依赖集中式私有应用和云服务，意味着我们可能在服务关停时失去数据。我的资料归我所有，却可能只存放在公司手里。我创建 Timelinize，是为了把保存和管理数据的主动权拿回来。
 
-1. Connecting with my family -- both living and deceased -- is important to me and my close relatives. But I wish we had more insights into the lives of those who came before us. What was important to them? Where did they live / travel / spend their time? What lessons did they learn? How did global and local events -- or heck, even the weather -- affect them? What hardships did they endure? What would they have wanted to remember? What would it be like to talk to them? A lot of this could not be known unless they wrote it all down. But these days, we have that data for ourselves. What better time than right now to start collecting personal histories from all available sources and develop a rich timeline of our life for our family, or even just for our own reference and nostalgia.
+想象一下，即使离线，你仍能在同一个界面查看所有在线账户和服务的数据。选中某一天，就能看到照片、视频、社交媒体帖子、去过的地方和走过的路线、邮件、文档、运动记录、身心状态，或当天听过的音乐。拉长时间范围，可以看到生活的全貌。机器学习可以根据内容归纳某一天、某个月或某一年的主要事件，甚至推荐值得冲印留念的内容。这就像一份自动整理的详细日记，完全由你掌控，也可以像写日记一样补充自己的想法。
 
-2. Our lives are better-documented than any before us, but the record of our life is more ephemeral than any before us, too. We lose control of our data by relying on centralized, proprietary apps and cloud services which are useful today, and gone tomorrow. I wrote Timelinize because now is the time to liberate my data from corporations who don't own it, yet who have the only copy of it. This reality has made me feel uneasy for years, and it's not going away soon. Timelinize makes it bearable.
+还可以把个人时间线与公开的历史时间线对照，看看去过的地方如何变化，当时有什么新闻事件影响了你，以及当时的社会环境或天气如何。比如，回顾某年夏天时，你可能会发现家人之所以一直待在屋里，是因为连续两个月都热到了 43°C（110°F）。
 
-Imagine being able to pull up a single screen with your data from any and all of your online accounts and services -- while offline. And there you see so many aspects of your life at a glance: your photos and videos, social media posts, locations on a map and how you got there, emails and letters, documents, health and physical activities, mental and emotional wellness, and maybe even music you listened to, for any given day. You can "zoom out" and get the big picture. Machine learning algorithms could suggest major clusters based on your content to summarize your days, months, or years, and from that, even recommend printing physical memorabilia. It's like a highly-detailed, automated journal, fully in your control, which you can add to in the app: augment it with your own thoughts like a regular journal.
+除了按时间回顾，也可以按照片、帖子、位置、情绪等内容类别浏览，或用图表查看运动记录。
 
-Then cross-reference your own timeline with a global public timeline: see how locations you went to changed over time, or what major news events may have affected you, or what the political/social climate -- or the literal climate -- was like at the time. For example, you may wonder, "Why did the family stay inside so much of the summer one year?" You could then see, "Oh, because it was 110 F (43 C) degrees for two months straight."
+地图还能展示条目之间的空间关联。比如，一个人收到短信时恰好拍了带坐标的照片，或有 GPS 设备记录了位置，地图就可以用同一时段的位置记录展示这条短信。这样，你就能想起自己是在哪里收到外甥出生的消息的。
 
-Or translate the projection sideways, and instead of looking at time cross-sections, look at cross-sections of your timeline by media type: photos, posts, location, sentiment. Look at plots, charts, graphs, of your physical activity.
+所有处理都在自己的电脑上运行，数据由你自己持有和管理。
 
-Or view projections by space instead of time: view interrelations between items on a map, even items that don't have location data, because the database is entity-aware. So if a person receives a text message and the same person has location information at about the same time from a photo or GPS device, then the text message can appear on a map too, reminding you where you first got the text with the news about your nephew's birth.
+如果每个人都有自己的时间线，理论上可以在不把所有资料交给同一家云服务的情况下，将它们汇总成记录人类历史的时间线。
 
-And all of this runs on your own computer: no one else has access to it, no one else owns it, but you.
+## 项目历史
 
-And if everyone had their own timeline, in theory they could be merged into a global supertimeline to become a thorough record of the human race, all without the need for centralizing our data on cloud services that are controlled by greedy corporations.
+我大约在 2013 年开始做这个项目，当时甚至还没有构思 [Caddy](https://caddyserver.com)。最初我想自动备份 Picasa 相册，把照片保存在自己的硬盘上。那个项目叫 Photobak。Picasa 后来演变为 Google 相册，我也想备份发表在 Facebook、Instagram 和 Twitter 上的照片，并用 Google 位置记录补充照片中的地点信息。后来我意识到，家人也可以使用这套工具，于是把数据模型扩展为支持多个人物和实体。这样，家人之间可以分享时间线的部分内容，也可能在亲人离世后合并数据库，妥善保留他们的资料。如今，Timelinize 已经发展成一套用数字内容或数字化资料建立详细人生档案的工具，让记录可以统一整理、长期保存。
 
-## History
+## 许可证
 
-I've been working on this project since about 2013, even before I conceptualized [Caddy](https://caddyserver.com). My initial vision was to create an automated backup of my Picasa albums that I could store on my own hard drive. This project was called Photobak. Picasa eventually became Google Photos, and about the same time I realized I wanted to backup my photos posted to Facebook, Instagram, and Twitter, too. And while I was at it, why not include my Google Location History to augment the location data from the photos. The vision continued to expand as I realized that my family could use this too, so the schema was upgraded to support multiple people/entities as well. This could allow us to merge databases, or timelines, as family members pass, or as they share parts of their timeline around with each other. Timelinize is the mature evolution of the original project that is now designed to be a comprehensive, highly detailed archive of one's life through digital (or _digitized_) content. An authoritative, unified record that is easy to preserve and organize.
-
-## License
-
-This project is licensed with AGPL. I chose this license because I do not want others, especially companies, to make proprietary or commercial software using this package. The point of this project is liberation of and control over one's own personal data, and I want to ensure that this project won't perpetuate or exacerbate the walled garden problem we already face today. Even if the future of this project ever has proprietary source code, I can ensure it will stay aligned with my values and the project's original goals.
+项目采用 AGPL。选择它是因为我不希望他人，尤其是企业，利用本项目的软件包开发专有或商业软件。项目的目标是让人们取回并管理自己的个人数据，我希望它不会延续或加剧封闭生态的问题。即使项目未来出现专有代码，我也希望它继续遵循这些理念和最初的目标。详见 [AGPL 许可证](LICENSE)。

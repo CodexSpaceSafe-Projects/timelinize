@@ -154,14 +154,14 @@ func (app *App) Shutdown() { app.cancel() }
 
 func (app *App) RunCommand(ctx context.Context, args []string) error {
 	if len(args) == 0 {
-		return errors.New("no command specified")
+		return errors.New("未指定命令")
 	}
 
 	commandName := args[0]
 
 	endpoint, ok := app.commands[commandName]
 	if !ok {
-		return fmt.Errorf("unrecognized command: %s", commandName)
+		return fmt.Errorf("无法识别命令 %s", commandName)
 	}
 
 	// make request body
@@ -185,7 +185,7 @@ func (app *App) RunCommand(ctx context.Context, args []string) error {
 
 	req, err := http.NewRequestWithContext(ctx, endpoint.Method, url, body)
 	if err != nil {
-		return fmt.Errorf("building request: %w", err)
+		return fmt.Errorf("无法构建请求：%w", err)
 	}
 	req.Header.Set("Content-Type", string(endpoint.GetContentType()))
 	req.Header.Set("Origin", req.URL.Scheme+"://"+req.URL.Host)
@@ -198,16 +198,16 @@ func (app *App) RunCommand(ctx context.Context, args []string) error {
 		httpClient := &http.Client{Timeout: 1 * time.Minute}
 		resp, err = httpClient.Do(req)
 		if err != nil {
-			return fmt.Errorf("running command on server: %w", err)
+			return fmt.Errorf("无法在服务器上执行命令：%w", err)
 		}
 	} else {
 		if err := app.openRepos(); err != nil {
-			return fmt.Errorf("opening repos from last time: %w", err)
+			return fmt.Errorf("无法打开上次使用的时间线：%w", err)
 		}
 		vrw := &virtualResponseWriter{body: new(bytes.Buffer), header: make(http.Header)}
 		err := endpoint.ServeHTTP(vrw, req)
 		if err != nil {
-			return fmt.Errorf("running command: %w", err)
+			return fmt.Errorf("无法执行命令：%w", err)
 		}
 		resp = &http.Response{
 			StatusCode:    vrw.status,
@@ -241,7 +241,7 @@ func (app *App) RunCommand(ctx context.Context, args []string) error {
 	}
 
 	if resp.StatusCode >= lowestErrorStatus {
-		return fmt.Errorf("server returned error: HTTP %d %s",
+		return fmt.Errorf("服务器返回错误（HTTP %d %s）",
 			resp.StatusCode, http.StatusText(resp.StatusCode))
 	}
 

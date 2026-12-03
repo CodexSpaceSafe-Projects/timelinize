@@ -37,7 +37,7 @@ func getFileSelectorRoots() ([]fileSelectorRoot, error) {
 	var roots []fileSelectorRoot
 
 	// add file system root
-	roots = append(roots, fileSelectorRoot{Label: "System Root", Path: "/", Type: "root"})
+	roots = append(roots, fileSelectorRoot{Label: "系统根目录", Path: "/", Type: "root"})
 
 	// add user's home folder
 	var homedirName string

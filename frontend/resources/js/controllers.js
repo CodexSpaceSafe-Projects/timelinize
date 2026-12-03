@@ -97,8 +97,8 @@ tlz.pageControllers = {
 				if (await app.RepositoryIsEmpty(tlz.openRepos[i].instance_id)) {
 					notify({
 						type: "info",
-						title: "Timeline is empty",
-						message: "It needs your profile"
+						title: "时间线为空",
+						message: "请先创建个人资料"
 					});
 					emptyRepo = tlz.openRepos[i];
 					advanceToPersonForm();

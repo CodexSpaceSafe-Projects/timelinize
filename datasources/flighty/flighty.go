@@ -20,7 +20,7 @@ func init() {
 		Name:            "flighty",
 		Title:           "Flighty",
 		Icon:            "flighty.png",
-		Description:     "A flight log from the Flighty app",
+		Description:     "Flighty 应用的航班日志。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(Importer) },
 	})

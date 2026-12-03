@@ -98,21 +98,25 @@ func handleError(w http.ResponseWriter, r *http.Request, err error) {
 		errVal.HTTPStatus = httpStatusfromOSErr(err, http.StatusInternalServerError)
 	}
 	if errVal.Message == "" && errVal.Err != nil {
-		errVal.Message = errVal.Err.Error()
+		switch errVal.HTTPStatus {
+		case http.StatusBadRequest:
+			errVal.Message = "请求有误，请检查输入。"
+		case http.StatusForbidden:
+			errVal.Message = "无权执行此操作。"
+		case http.StatusNotFound:
+			errVal.Message = "未找到所请求的资源。"
+		case http.StatusMethodNotAllowed:
+			errVal.Message = "此接口不支持该请求方法。"
+		default:
+			errVal.Message = "请求处理失败。"
+		}
 	}
 
-	// append standard recommendations
-	reportRec := "If it still doesn't work, your server administrator or application host (whoever set up the app for you to use) can help! Please report this bug "
-	reportRecEnd := "to them and they'll take care of it."
-	if errVal.ID == "" {
-		reportRec += reportRecEnd
-	} else {
-		reportRec += fmt.Sprintf("along with this magic incantation: %s %s", errVal.ID, reportRecEnd)
+	reportRec := "如果问题仍然存在，请联系应用或服务器管理员。"
+	if errVal.ID != "" {
+		reportRec = fmt.Sprintf("如果问题仍然存在，请向应用或服务器管理员提供错误编号 %s。", errVal.ID)
 	}
-	errVal.Recommendations = append(errVal.Recommendations,
-		"Make any relevant changes, then try again.",
-		reportRec,
-	)
+	errVal.Recommendations = append(errVal.Recommendations, "检查并修正相关设置后重试。", reportRec)
 
 	// log the error
 	timeline.Log.Named("http").Error(errVal.Log,

@@ -45,7 +45,7 @@ func init() {
 		Name:            DataSourceID,
 		Title:           DataSourceName,
 		Icon:            "firefox.svg",
-		Description:     "Firefox places.sqlite database importer",
+		Description:     "导入 Firefox 的 places.sqlite 数据库。",
 		NewFileImporter: func() timeline.FileImporter { return new(Firefox) },
 	})
 	if err != nil {

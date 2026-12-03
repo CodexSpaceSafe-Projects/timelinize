@@ -38,7 +38,7 @@ func init() {
 		Name:            "strava",
 		Title:           "Strava",
 		Icon:            "strava.svg",
-		Description:     "A Strava account export.",
+		Description:     "Strava 账户导出文件。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

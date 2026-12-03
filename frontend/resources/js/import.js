@@ -115,7 +115,7 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 			dsGroupElem.fileCounts = {'file': 0, 'dir': 0, 'archive': 0};
 			dsGroupElem.filenames = [];
 			$('.dsgroup-icon', dsGroupElem).style.backgroundImage = `url('/ds-image/${ds.name}')`;
-			$('.dsgroup-name', dsGroupElem).innerText = ds.title;
+			$('.dsgroup-name', dsGroupElem).innerText = dataSourceLabel(ds.name, ds.title);
 
 			// each file listing in a DS group is a uniquely-ID'ed collapsible region
 			const collapseID = `import-dsgroup-collapse-${tlz.collapseCounter}`;
@@ -145,7 +145,7 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 		$('.sort-type', row).dataset.type = file.file_type;
 		$('.sort-filename', row).innerText = file.filename;
 		$('.sort-confidence', row).dataset.confidence = recognition.confidence;
-		$('.sort-confidence', row).innerText = `${(recognition.confidence*100).toFixed(0)}% match`;
+		$('.sort-confidence', row).innerText = `${(recognition.confidence*100).toFixed(0)}% 匹配`;
 		if (recognition.confidence >= 0.90) {
 			$('.sort-confidence', row).classList.add("text-green");
 		} else if (recognition.confidence >= 0.75) {
@@ -159,7 +159,7 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 
 		let label, icon;
 		if (file.file_type == "file") {
-			label = "File";
+			label = "文件";
 			icon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 					stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
 					class="icon icon-tabler icons-tabler-outline icon-tabler-file">
@@ -168,14 +168,14 @@ on('shown.bs.modal', '#modal-plan-loading', async event => {
 					<path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
 				</svg>`;
 		} else if (file.file_type == "dir") {
-			label = "Directory";
+			label = "文件夹";
 			icon = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="currentColor"
 					class="icon icon-tabler icons-tabler-filled icon-tabler-folder">
 					<path stroke="none" d="M0 0h24v24H0z" fill="none" />
 					<path d="M9 3a1 1 0 0 1 .608 .206l.1 .087l2.706 2.707h6.586a3 3 0 0 1 2.995 2.824l.005 .176v8a3 3 0 0 1 -2.824 2.995l-.176 .005h-14a3 3 0 0 1 -2.995 -2.824l-.005 -.176v-11a3 3 0 0 1 2.824 -2.995l.176 -.005h4z" />
 				</svg>`;
 		} else if (file.file_type == "archive") {
-			label = "Archive";
+			label = "归档文件";
 			icon = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 						stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
 						class="icon icon-tabler icons-tabler-outline icon-tabler-file-zip">
@@ -300,7 +300,8 @@ async function renderDataSourceOptionsModal(ds) {
 		new TomSelect($(".email-skip-labels", dsOptElem),{
 			persist: false,
 			create: true,
-			createOnBlur: true
+			createOnBlur: true,
+			render: tomSelectMessages
 		});
 	}
 	if (ds.name == "icloud") {
@@ -446,7 +447,7 @@ on('click', '#start-import', async event => {
 
 	notify({
 		type: "success",
-		title: "Import queued",
+		title: "导入任务已加入队列",
 		duration: 2000
 	});
 
@@ -493,8 +494,8 @@ async function dataSourceOptions(ds) {
 				ownerPhoneInput.classList.remove('is-valid');
 				throw {
 					elem: ownerPhoneInput,
-					title: "Phone number required",
-					message: "The data source doesn't provide a phone number by itself. When no phone number is entered here as part of the data source options, we use the phone number of the timeline owner, but no phone number is known for the timeline owner. Please enter a phone number."
+					title: "请填写电话号码",
+					message: "此数据来源未提供电话号码。若此处留空，系统会使用时间线所有者的电话号码，但目前还没有记录该号码。请填写电话号码。"
 				}
 			}
 			return;
@@ -515,8 +516,8 @@ async function dataSourceOptions(ds) {
 				ownerUsername.classList.remove('is-valid');
 				throw {
 					elem: ownerUsername,
-					title: "Facebook username required",
-					message: "In order to properly associate Facebook data with its owner, you must provide the username of the Facebook account it came from. On the next screen, please enter the Facebook account username (not email address)."
+					title: "请填写 Facebook 用户名",
+					message: "要将 Facebook 数据关联到正确的所有者，请在下一页输入来源账户的 Facebook 用户名。此处需要用户名，不能使用电子邮件地址。"
 				}
 			}
 			return;
@@ -825,7 +826,7 @@ on('change', '#update-prefs-table .priority-property', async e => {
 	$('.priority-value-input-container', containerEl).innerHTML = '';
 
 	if (e.target.value == 'data_source') {
-		$('.priority-value-input-container', containerEl).innerHTML = '<select class="priority-data-source form-select mt-1" placeholder="Data source" autocomplete="off"></select>';
+		$('.priority-value-input-container', containerEl).innerHTML = '<select class="priority-data-source form-select mt-1" placeholder="数据来源" autocomplete="off"></select>';
 		const dsSel = await newDataSourceSelect($('.priority-data-source', containerEl), {
 			maxItems: 1
 		});
@@ -833,7 +834,7 @@ on('change', '#update-prefs-table .priority-property', async e => {
 			dsSel.setValue(e.detail.tsVal);
 		}
 	} else if (e.target.value == "media_type") {
-		$('.priority-value-input-container', containerEl).innerHTML = '<input class="priority-media-type form-control mt-1" placeholder="Media type">';
+		$('.priority-value-input-container', containerEl).innerHTML = '<input class="priority-media-type form-control mt-1" placeholder="媒体类型">';
 	}
 });
 

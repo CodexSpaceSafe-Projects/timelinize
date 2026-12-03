@@ -49,7 +49,7 @@ func init() {
 		Name:            "nmea0183",
 		Title:           "NMEA-0183",
 		Icon:            "nmea.jpg",
-		Description:     "Data output typically associated with marine electronics from a GPS receiver, radio, sonar, echo sounder, anemometer, gyrocompass, etc.",
+		Description:     "GPS 接收器、无线电、声呐、回声测深仪、风速计或陀螺罗经等船用电子设备输出的数据。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

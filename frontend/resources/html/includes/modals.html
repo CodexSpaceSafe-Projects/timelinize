@@ -1,66 +1,66 @@
 <template id="tpl-dsopt-media">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-4 row">
-			<label class="col-4 col-form-label">Owner</label>
+			<label class="col-4 col-form-label">所有者</label>
 			<div class="col">
-				<select class="media-owner form-select" placeholder="Name or contact info">
+				<select class="media-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose media data this is.
+					选择这些媒体文件的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-4 row">
-			<label class="col-4 fw-medium">Albums</label>
+			<label class="col-4 fw-medium">相册</label>
 			<div class="col">
 				<label class="form-check mb-1">
 					<input class="media-folder-is-album form-check-input" type="checkbox">
-					<span class="form-check-label">Each folder is an album</span>
+					<span class="form-check-label">每个文件夹作为一个相册</span>
 				</label>
 				<div class="small form-hint">
-					Treat folders as album names and organize media items accordingly
+					将文件夹名用作相册名，并按相册整理媒体条目。
 				</div>
 			</div>
 		</div>
 		<div class="mb-4 row">
-			<label class="col-4 fw-medium">Timestamps</label>
+			<label class="col-4 fw-medium">时间戳</label>
 			<div class="col">
 				<label class="form-check mb-1">
 					<input class="media-use-file-path-time form-check-input" type="checkbox" checked>
-					<span class="form-check-label">Use date from filepath</span>
+					<span class="form-check-label">使用文件路径中的日期</span>
 				</label>
 				<div class="small form-hint">
-					Find dates in folder names or the filename if no embedded timestamp is found.
+					如果没有内嵌时间戳，则从文件夹名或文件名中查找日期。
 				</div>
 
 				<label class="form-check mb-1 mt-3">
 					<input class="media-use-file-mod-time form-check-input" type="checkbox">
-					<span class="form-check-label">Use file mod time</span>
+					<span class="form-check-label">使用文件修改时间</span>
 				</label>
 				<div class="small form-hint">
-					Use file modification time if no better timestamp is found.
+					如果没有更可靠的时间戳，则使用文件修改时间。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label">Expected date range</label>
+			<label class="col-4 col-form-label">预期日期范围</label>
 			<div class="col">
 				<div class="row">
 					<div class="col-4">
-						<input type="text" class="media-start-year form-control mb-2" placeholder="Start year"
+						<input type="text" class="media-start-year form-control mb-2" placeholder="起始年份"
 							maxlength="4">
 					</div>
 					<div class="col-1 col-form-label">
 						&mdash;
 					</div>
 					<div class="col-4">
-						<input type="text" class="media-end-year form-control mb-2" placeholder="End year"
+						<input type="text" class="media-end-year form-control mb-2" placeholder="结束年份"
 							maxlength="4">
 					</div>
 				</div>
 				<div class="row">
 					<div class="small form-hint">
-						If choosing between multiple timestamps, prefer dates in this range.
+						如有多个候选时间戳，优先使用此范围内的日期。
 					</div>
 				</div>
 			</div>
@@ -92,7 +92,7 @@
 							<path d="M12 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
 							<path d="M14 4l0 4l-6 0l0 -4" />
 						</svg>
-						Save for this import
+						为本次导入保存
 					</button>
 				</div>
 			</div>
@@ -111,10 +111,10 @@
 			</div>
 			<div class="col">
 				<div class="mb-3">
-					<label class="form-label required">Owner phone number</label>
+					<label class="form-label required">所有者的电话号码</label>
 					<input type="text" class="sms_backup_restore-owner-phone form-control" placeholder="+1-123-456-7890"
 						required>
-					<small class="form-hint">The phone number that originated this file. A phone number is required, so if this is empty, the timeline owner's phone number will be used (if it is already in the timeline).</small>
+					<small class="form-hint">此文件来源的电话号码。此字段为必填项。如果留空且时间线中已记录所有者的电话号码，系统将使用该号码。</small>
 				</div>
 			</div>
 		</div>
@@ -126,10 +126,10 @@
 		<div class="row">
 			<div class="col">
 				<div class="mb-3">
-					<label class="form-label required">Facebook account username</label>
+					<label class="form-label required">Facebook 账户用户名</label>
 					<input type="text" class="facebook-owner-username form-control" placeholder="happy_person123"
 						required>
-					<small class="form-hint">The username of the Facebook account from which the data originated. A username is required, so if this is empty, the timeline owner's Facebook username will be used (if it is already in the timeline).</small>
+					<small class="form-hint">数据所属的 Facebook 用户名。此字段为必填项。如果留空且时间线中已记录所有者的 Facebook 用户名，系统将使用该用户名。</small>
 				</div>
 			</div>
 		</div>
@@ -139,40 +139,30 @@
 <template id="tpl-dsopt-google_location">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label required">Person</label>
+			<label class="col-4 col-form-label required">人员</label>
 			<div class="col">
-				<select class="google_location-owner form-select" placeholder="Name or contact info">
+				<select class="google_location-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose location data this is.
+					选择这些位置数据的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label">Simplification</label>
+			<label class="col-4 col-form-label">简化程度</label>
 			<div class="col">
 				<div class="google_location-simplification form-range mb-2 mt-2"></div>
 				<div class="small form-hint">
-					Reduce the size of the data set by dropping unimportant points
-					(after denoising and clustering).
-					Lower values keeps more data by dropping only those on straight paths,
-					whereas higher values drops more points.
-					A value of 0 means that no points will be discarded, resulting in a
-					large data set.
-					A value of 10 means that almost every point except those at the
-					ends of paths will be discarded.
+					在去噪和聚类后去掉次要的点，以减小数据集。数值较低时，只丢弃直线路径上的点，保留更多数据。值为 0 时保留所有点，数据集较大。值为 10 时，几乎只保留路径端点。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label">Clustering strength</label>
+			<label class="col-4 col-form-label">聚类强度</label>
 			<div class="col">
 				<input type="text" class="google_location-clustering-coeff form-control" placeholder="1.0">
 				<div class="small form-hint">
-					How aggressive point clustering should be. 0 disables clustering.
-					A higher value means more aggressive clustering.
-					Must be non-negative.
-					1.0 is the default.
+					设定点位聚合的程度。数值越大，聚合越明显。值必须为非负数，0 表示禁用，默认值为 1.0。
 				</div>
 			</div>
 		</div>
@@ -182,28 +172,21 @@
 <template id="tpl-dsopt-gpx">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label required">Person</label>
+			<label class="col-4 col-form-label required">人员</label>
 			<div class="col">
-				<select class="gpx-owner form-select" placeholder="Name or contact info">
+				<select class="gpx-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose location data this is.
+					选择这些位置数据的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-3 col-form-label">Simplification</label>
+			<label class="col-3 col-form-label">简化程度</label>
 			<div class="col">
 				<div class="gpx-simplification form-range mb-2 mt-2"></div>
 				<div class="small form-hint">
-					Reduce the size of the data set by dropping unimportant points
-					(after denoising and clustering).
-					Lower values keeps more data by dropping only those on straight paths,
-					whereas higher values drops more points.
-					A value of 0 means that no points will be discarded, resulting in a
-					large data set.
-					A value of 10 means that almost every point except those at the
-					ends of paths will be discarded.
+					在去噪和聚类后去掉次要的点，以减小数据集。数值较低时，只丢弃直线路径上的点，保留更多数据。值为 0 时保留所有点，数据集较大。值为 10 时，几乎只保留路径端点。
 				</div>
 			</div>
 		</div>
@@ -213,40 +196,33 @@
 <template id="tpl-dsopt-geojson">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-3 row">
-			<label class="col-3 col-form-label required">Person</label>
+			<label class="col-3 col-form-label required">人员</label>
 			<div class="col">
-				<select class="geojson-owner form-select" placeholder="Name or contact info">
+				<select class="geojson-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose location data this is.
+					选择这些位置数据的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-3 col-form-label">Options</label>
+			<label class="col-3 col-form-label">选项</label>
 			<div class="col">
 				<label class="form-check mb-1">
 					<input class="geojson-lenient form-check-input" type="checkbox">
-					<span class="form-check-label">Lenient mode</span>
+					<span class="form-check-label">宽容模式</span>
 				</label>
 				<div class="small form-hint">
-					Useful, if the source data is non-spec-compliant.
+					适用于不符合规范的源数据。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-3 col-form-label">Simplification</label>
+			<label class="col-3 col-form-label">简化程度</label>
 			<div class="col">
 				<div class="geojson-simplification form-range mb-2 mt-2"></div>
 				<div class="small form-hint">
-					Reduce the size of the data set by dropping unimportant points
-					(after denoising and clustering).
-					Lower values keeps more data by dropping only those on straight paths,
-					whereas higher values drops more points.
-					A value of 0 means that no points will be discarded, resulting in a
-					large data set.
-					A value of 10 means that almost every point except those at the
-					ends of paths will be discarded.
+					在去噪和聚类后去掉次要的点，以减小数据集。数值较低时，只丢弃直线路径上的点，保留更多数据。值为 0 时保留所有点，数据集较大。值为 10 时，几乎只保留路径端点。
 				</div>
 			</div>
 		</div>
@@ -257,28 +233,21 @@
 <template id="tpl-dsopt-nmea0183">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label required">Person</label>
+			<label class="col-4 col-form-label required">人员</label>
 			<div class="col">
-				<select class="nmea0183-owner form-select" placeholder="Name or contact info">
+				<select class="nmea0183-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose location data this is.
+					选择这些位置数据的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-3 row">
-			<label class="col-3 col-form-label">Simplification</label>
+			<label class="col-3 col-form-label">简化程度</label>
 			<div class="col">
 				<div class="nmea0183-simplification form-range mb-2 mt-2"></div>
 				<div class="small form-hint">
-					Reduce the size of the data set by dropping unimportant points
-					(after denoising and clustering).
-					Lower values keeps more data by dropping only those on straight paths,
-					whereas higher values drops more points.
-					A value of 0 means that no points will be discarded, resulting in a
-					large data set.
-					A value of 10 means that almost every point except those at the
-					ends of paths will be discarded.
+					在去噪和聚类后去掉次要的点，以减小数据集。数值较低时，只丢弃直线路径上的点，保留更多数据。值为 0 时保留所有点，数据集较大。值为 10 时，几乎只保留路径端点。
 				</div>
 			</div>
 		</div>
@@ -288,25 +257,24 @@
 <template id="tpl-dsopt-icloud">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-4 row">
-			<label class="col-4 col-form-label">Owner</label>
+			<label class="col-4 col-form-label">所有者</label>
 			<div class="col">
-				<select class="icloud-owner form-select" placeholder="Name or contact info">
+				<select class="icloud-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose iCloud data this is.
+					选择此 iCloud 数据的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-4 row">
-			<label class="col-4 fw-medium">Recently deleted</label>
+			<label class="col-4 fw-medium">最近删除</label>
 			<div class="col">
 				<label class="form-check mb-1">
 					<input class="icloud-recently-deleted form-check-input" type="checkbox">
-					<span class="form-check-label">Import recently deleted items</span>
+					<span class="form-check-label">导入最近删除的条目</span>
 				</label>
 				<div class="small form-hint">
-					By default, deleted content is not imported. If checked, recently deleted photos and videos will
-					also be included in the import.
+					默认跳过已删除的内容。选中此项可同时导入最近删除的照片和视频。
 				</div>
 			</div>
 		</div>
@@ -317,25 +285,24 @@
 <template id="tpl-dsopt-apple_photos">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-4 row">
-			<label class="col-4 col-form-label">Owner</label>
+			<label class="col-4 col-form-label">所有者</label>
 			<div class="col">
-				<select class="apple_photos-owner form-select" placeholder="Name or contact info">
+				<select class="apple_photos-owner form-select" placeholder="姓名或联系方式">
 				</select>
 				<div class="small form-hint">
-					Select the person whose Apple Photos library this belongs to.
+					选择此 Apple 照片图库的所有者。
 				</div>
 			</div>
 		</div>
 		<div class="mb-4 row">
-			<label class="col-4 fw-medium">Import trashed items</label>
+			<label class="col-4 fw-medium">导入废纸篓中的条目</label>
 			<div class="col">
 				<label class="form-check mb-1">
 					<input class="apple_photos-trashed form-check-input" type="checkbox">
-					<span class="form-check-label">Include photos and videos that are in the trash</span>
+					<span class="form-check-label">包含废纸篓中的照片和视频</span>
 				</label>
 				<div class="small form-hint">
-					By default, deleted content is not imported. If checked, recently deleted photos and videos will
-					also be included in the import.
+					默认跳过已删除的内容。选中此项可同时导入最近删除的照片和视频。
 				</div>
 			</div>
 		</div>
@@ -346,11 +313,11 @@
 <template id="tpl-dsopt-email">
 	<fieldset class="form-fieldset mb-0">
 		<div class="mb-3 row">
-			<label class="col-4 col-form-label">Labels to skip</label>
+			<label class="col-4 col-form-label">跳过的标签</label>
 			<div class="col">
-				<input class="email-skip-labels" value="Spam,Trash,Chat" autocomplete="off" placeholder="Type label">
+				<input class="email-skip-labels" value="Spam,Trash,Chat" autocomplete="off" placeholder="输入标签">
 				<div class="small form-hint mt-2">
-					Gmail labels to skip
+					要跳过的 Gmail 标签
 				</div>
 			</div>
 		</div>
@@ -359,20 +326,20 @@
 
 <template id="tpl-dsopt-generic">
 	<div class="mb-3">
-		<label class="form-label">Person</label>
-		<select class="generic-owner form-select" placeholder="Name or contact info">
+		<label class="form-label">人员</label>
+		<select class="generic-owner form-select" placeholder="姓名或联系方式">
 		</select>
-		<small class="form-hint">Select the person to whom this data belongs (recommended).</small>
+		<small class="form-hint">选择此数据的所有者（推荐）。</small>
 	</div>
 </template>
 
 
 <template id="tpl-dsopt-calendar">
 	<div class="mb-3">
-		<label class="form-label">Person</label>
-		<select class="calendar-owner form-select" placeholder="Name or contact info">
+		<label class="form-label">人员</label>
+		<select class="calendar-owner form-select" placeholder="姓名或联系方式">
 		</select>
-		<small class="form-hint">Select the owner of the calendar(s).</small>
+		<small class="form-hint">选择日历的所有者。</small>
 	</div>
 </template>
 
@@ -407,15 +374,15 @@
 							d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" />
 						<path d="M12 16h.01" />
 					</svg>
-					<h3 class="text-danger">Reconnecting...</h3>
+					<h3 class="text-danger">正在重新连接…</h3>
 				</div>
 				<p class="mb-0">
-					The connection with the server has been lost. Ensure the application is running (at the same address in the URL bar).
+					与服务器的连接已断开。请确认应用仍在运行，且地址与浏览器地址栏一致。
 				</p>
 			</div>
 			<div class="modal-footer text-secondary justify-content-center text-center">
 				<p>
-					This message will disappear when the server is working again.
+					服务器恢复后，此提示会自动消失。
 				</p>
 			</div>
 		</div>
@@ -449,13 +416,13 @@
 	<div class="modal-dialog modal-dialog-centered" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">Merge entities</h5>
-				<button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				<h5 class="modal-title">合并实体</h5>
+				<button class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 			</div>
 			<div class="modal-body">
 
 				<div class="row">
-					<label class="col-2 col-form-label required">Merge:</label>
+					<label class="col-2 col-form-label required">合并</label>
 					<div class="col">
 						<select type="text" class="entity-merge form-select">
 						</select>
@@ -476,7 +443,7 @@
 					</div>
 				</div>
 				<div class="row">
-					<label class="col-2 col-form-label required">Into:</label>
+					<label class="col-2 col-form-label required">合并到</label>
 					<div class="col">
 						<select type="text" class="entity-keep form-select">
 						</select>
@@ -486,10 +453,10 @@
 			</div>
 			<div class="modal-footer">
 				<a class="btn btn-link link-secondary" data-bs-dismiss="modal">
-					Cancel
+					取消
 				</a>
 				<a id="do-entity-merge" class="btn btn-primary disabled ms-auto" data-bs-dismiss="modal">
-					Merge
+					合并
 				</a>
 			</div>
 		</div>

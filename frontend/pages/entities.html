@@ -1,4 +1,4 @@
-<title>Entities</title>
+<title>实体</title>
 <link rel="stylesheet" href="/resources/css/entities.css">
 
 
@@ -8,9 +8,9 @@
 		<div class="row g-2 align-items-center">
 			<div class="col">
 				<h2 class="page-title">
-					Entities
+					实体
 				</h2>
-				<div class="text-secondary mt-1">People, places, creatures, and things</div>
+				<div class="text-secondary mt-1">人物、地点、生物和物品</div>
 			</div>
 			<!-- Page title actions -->
 			<!-- <div class="col-auto ms-auto d-print-none">
@@ -51,10 +51,10 @@
 									per page
 								</div> -->
 								<div class="text-secondary">
-									Filter:
+									筛选
 									<div class="ms-2 d-inline-block">
 										<input type="text" class="filter-entities form-control form-control-sm"
-											aria-label="Filter entities">
+											aria-label="筛选实体">
 									</div>
 								</div>
 								<div class="ms-auto text-secondary">
@@ -70,7 +70,7 @@
 											<path d="M16 3.13a4 4 0 0 1 0 7.75" />
 											<path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
 										</svg>
-										Merge
+										合并
 									</a>
 								</div>
 							</div>
@@ -81,13 +81,13 @@
 						<table class="table table-vcenter table-mobile-md card-table table-striped">
 							<thead>
 								<tr>
-									<th><input type="checkbox" id="select-all-entities" aria-label="Select all rows"></th>
+									<th><input type="checkbox" id="select-all-entities" aria-label="选择所有行"></th>
 									<th class="w-1"></th>
 									<th>ID</th>
-									<th>Name</th>
-									<th>Attributes</th>
+									<th>名称</th>
+									<th>属性</th>
 									<th></th>
-									<th>Imported</th>
+									<th>导入时间</th>
 									<th class="w-1"></th>
 								</tr>
 							</thead>
@@ -107,7 +107,7 @@
 <div class="modal modal-blur fade" id="modal-merge-multiple-entities" tabindex="-1" role="dialog" aria-hidden="true">
 	<div class="modal-dialog modal-sm modal-dialog-centered" role="document">
 		<div class="modal-content">
-			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 			<div class="modal-status bg-warning"></div>
 			<div class="modal-body text-center py-4">
 				<!-- Download SVG icon from http://tabler-icons.io/i/alert-triangle -->
@@ -120,9 +120,9 @@
 						d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" />
 					<path d="M12 16h.01" />
 				</svg>
-				<h3>Merge multiple entities</h3>
+				<h3>合并多个实体</h3>
 				<div class="text-secondary">
-					Do you really want to combine the selected entities into one? This cannot be undone.
+					确定要将所选实体合并为一个吗？此操作无法撤销。
 				</div>
 			</div>
 			<div class="modal-footer">
@@ -130,12 +130,12 @@
 					<div class="row">
 						<div class="col">
 							<a class="btn w-100" data-bs-dismiss="modal">
-								Cancel
+								取消
 							</a>
 						</div>
 						<div class="col">
 							<a id="confirm-merge-entities" class="btn btn-warning w-100">
-								Merge entities
+								合并实体
 							</a>
 						</div>
 					</div>
@@ -149,7 +149,7 @@
 <template id="tpl-entity">
 	<tr>
 		<td>
-			<input class="form-check-input m-0 align-middle select-entity" type="checkbox" aria-label="Select entity">
+			<input class="form-check-input m-0 align-middle select-entity" type="checkbox" aria-label="选择实体">
 		</td>
 		<td></td>
 		<td class="entity-id text-secondary">
@@ -180,11 +180,11 @@
 		<td>
 			<div class="btn-list flex-nowrap">
 				<a class="entity-view btn">
-					View
+					查看
 				</a>
 				<div class="dropdown">
 					<button class="btn dropdown-toggle align-text-top" data-bs-toggle="dropdown" aria-expanded="false">
-						Actions
+						操作
 					</button>
 					<div class="dropdown-menu dropdown-menu-end">
 						<a class="dropdown-item entity-list-merge-link" data-bs-toggle="modal"
@@ -199,7 +199,7 @@
 								<path d="M16 3.13a4 4 0 0 1 0 7.75" />
 								<path d="M21 21v-2a4 4 0 0 0 -3 -3.85" />
 							</svg>
-							Merge...
+							合并…
 						</a>
 					</div>
 				</div>

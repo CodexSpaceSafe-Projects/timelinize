@@ -48,7 +48,8 @@ async function recentItemStats() {
 	let data = [], groups = [], total = 0, firstHalf = 0, secondHalf = 0;
 	itemStats.map((v) => {
 		data.push(v.count);
-		groups.push(v.period);
+		const month = period === 'monthly' ? DateTime.fromFormat(v.period, 'MMMM', {locale: 'en'}) : null;
+		groups.push(month?.isValid ? month.toFormat('M月') : v.period);
 		
 		total += v.count;
 
@@ -74,7 +75,7 @@ async function recentItemStats() {
 	$('#recent-items-trend-container').classList.remove('text-red', 'text-green');
 
 
-	$('#recent-items-count').innerText = total.toLocaleString();
+	$('#recent-items-count').innerText = total.toLocaleString(appLocale);
 	$('#recent-items-trend').innerText = Math.floor(Math.abs(recentItemsTrend)) + "%";
 	$('#recent-items-trend-container').classList.add(recentItemsTrend < 0 ? 'text-red' : 'text-green');
 	$('#recent-items-trend-container').innerHTML += recentItemsTrend > 0 ?
@@ -95,13 +96,15 @@ async function recentItemStats() {
 	
 	if (!elem.chart) {
 		elem.chart = echarts.init(elem, null, {
-			renderer: 'svg'
+			renderer: 'svg',
+			locale: 'ZH'
 		});
 
 		chartOptions = {
 			xAxis: {
 				show: false,
 				type: 'category',
+				data: groups,
 				boundaryGap: false,
 			},
 			tooltip: {
@@ -119,7 +122,7 @@ async function recentItemStats() {
 			animationDuration: 2000,
 			series: [
 				{
-					name: "Items",
+					name: "条目",
 					data: data,
 					type: 'line',
 					smooth: true,
@@ -155,7 +158,7 @@ async function recentItemStats() {
 				}
 			],
 			xAxis: {
-				data: null
+				data: groups
 			}
 		};
 	}
@@ -164,27 +167,29 @@ async function recentItemStats() {
 }
 
 async function itemTypeStats() {
-	const stats = await app.ChartStats("classifications", tlz.openRepos[0].instance_id);
+	const itemTypes = await app.ChartStats("classifications", tlz.openRepos[0].instance_id);
 
-	if (!stats) {
+	if (!itemTypes) {
 		// TODO: show empty dashboard -- tell user to import some data
 		return;
 	}
 
+	const stats = itemTypes.map(item => ({...item, name: classInfo(item.name).labels[0]}));
 	let total = 0;
 	stats.map(point => total += point.value);
 
 	// clean up any prior info
 	$('#chart-item-types').replaceChildren();
 
-	$('#item-class-count').innerText = total.toLocaleString();
+	$('#item-class-count').innerText = total.toLocaleString(appLocale);
 
 	const elem = $('#chart-item-types');
 	let chartOptions = {};
 	
 	if (!elem.chart) {
 		elem.chart = echarts.init(elem, null, {
-			renderer: 'svg'
+			renderer: 'svg',
+			locale: 'ZH'
 		});
 
 		chartOptions = {
@@ -199,7 +204,7 @@ async function itemTypeStats() {
 			},
 			series: [
 				{
-					name: 'Item type',
+					name: '条目类型',
 					type: 'pie',
 					radius: ['50%', '80%'],
 					center: ['70%', '50%'],
@@ -252,7 +257,8 @@ async function dataSourceHourStats() {
 	const minSymbolSize = 2, maxSymbolSize = 50;
 	for (let i = 0; i < series.length; i++) {
 		series[i] = {
-			...series[i], // includes name and data
+			...series[i],
+			name: dataSourceLabel(series[i].name),
 			type: 'scatter',
 			symbolSize: point => ((point[2]+minSymbolSize)/dataMax * (maxSymbolSize-minSymbolSize)) + minSymbolSize,
 			emphasis: {
@@ -263,14 +269,7 @@ async function dataSourceHourStats() {
 
 	// turns a decimal hour (of day; i.e. between 0 and 24) into a human-readable time
 	function hourDecimalToHumanTime(decimalHour) {
-		// fast path for whole numbers
 		if (decimalHour < 0 || decimalHour >= 24) return "";
-		if (decimalHour == 0) return "12am";
-		if (decimalHour == 12) return "noon";
-		if (decimalHour % 1 == 0) {
-			if (decimalHour > 12) return `${decimalHour%12}pm`;
-			return `${decimalHour}am`;
-		}
 
 		const hours = Math.floor(decimalHour);
 		const minutes = Math.round((decimalHour - hours) * 60);
@@ -278,7 +277,7 @@ async function dataSourceHourStats() {
 		const date = new Date();
 		date.setHours(hours, minutes, 0, 0);
 	
-		return date.toLocaleString(undefined, { hour: 'numeric', minute: '2-digit' });
+		return date.toLocaleTimeString(appLocale, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'});
 	}
 
 	const elem = $('#chart-data-sources');
@@ -286,7 +285,7 @@ async function dataSourceHourStats() {
 	
 	if (!elem.chart) {
 		elem.chart = echarts.init(elem, null, {
-			// renderer: 'svg'
+			locale: 'ZH'
 		});
 
 		chartOptions = {
@@ -382,7 +381,7 @@ async function recentDataSourceStats() {
 		}
 	}
 
-	$('#days-documented-count').innerText = `${Object.keys(daysSeen).length.toLocaleString()} / ${days.toLocaleString()}`;
+	$('#days-documented-count').innerText = `${Object.keys(daysSeen).length.toLocaleString(appLocale)} / ${days.toLocaleString(appLocale)}`;
 
 	const daysSeenPct = Object.keys(daysSeen).length / days * 100;
 	const daysNotSeenPct = (days - Object.keys(daysSeen).length) / days * 100;
@@ -397,15 +396,15 @@ async function recentDataSourceStats() {
 
 		const legend = cloneTemplate('#tpl-days-documented-legend');
 		$('.legend', legend).classList.add("bg-"+color);
-		$('.ds-name', legend).innerText = dsName;
-		$('.count', legend).innerText = count.toLocaleString();
+		$('.ds-name', legend).innerText = dataSourceLabel(dsName);
+		$('.count', legend).innerText = count.toLocaleString(appLocale);
 
 		$('#chart-days-documented').append(div);
 		$('#chart-days-documented-legend').append(legend);
 		i++;
 	}
 
-	$('#days-documented-percent').innerText = `${daysSeenPct.toFixed(1).toLocaleString()}%`;
+	$('#days-documented-percent').innerText = `${daysSeenPct.toFixed(1).toLocaleString(appLocale)}%`;
 	if (daysSeenPct > 75) {
 		$('#days-documented-percent').classList.add('text-green');
 		$('#days-documented-percent').classList.remove('text-red', 'text-orange');

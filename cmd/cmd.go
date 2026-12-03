@@ -52,6 +52,9 @@ func Main(embeddedWebsite fs.FS) {
 	}
 	defer app.Shutdown() // close timelines, stop python server if running, etc.
 
+	flag.Usage = func() {
+		fmt.Fprintln(flag.CommandLine.Output(), app.CommandLineHelp())
+	}
 	flag.Parse()
 
 	// implement standard (CLI-only) flags
@@ -168,7 +171,7 @@ func getStandardSubcommand(app *tlzapp.App) (string, func() error) {
 			return nil
 		},
 		"version": func() error {
-			fmt.Println("TODO: print version")
+			fmt.Println("版本信息尚未实现")
 			return nil
 		},
 	}
@@ -199,7 +202,7 @@ func getStandardSubcommand(app *tlzapp.App) (string, func() error) {
 // API) is present.
 func checkFlagParsing() error {
 	if len(os.Args) > 2 && flag.NFlag() == 0 {
-		return errors.New("it looks like you intended to specify flags, but none were parsed; make sure flags go before positional arguments")
+		return errors.New("未读取到选项。请将应用选项放在位置参数之前。")
 	}
 	return nil
 }

@@ -118,7 +118,7 @@ func (s server) handleRepoResource(w http.ResponseWriter, r *http.Request) error
 			Err:        errors.New("insufficient path"),
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "parsing repo resource from URI path",
-			Message:    "Invalid resource path.",
+			Message:    "资源路径无效。",
 		}
 	}
 	repoID := parts[2]
@@ -130,7 +130,7 @@ func (s server) handleRepoResource(w http.ResponseWriter, r *http.Request) error
 			Err:        err,
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "getting open timeline by ID",
-			Message:    "Unable to get open timeline with ID in URI.",
+			Message:    "无法找到 URI 中指定的已打开时间线。",
 		}
 	}
 
@@ -153,7 +153,7 @@ func (s server) handleRepoResource(w http.ResponseWriter, r *http.Request) error
 						Err:        err,
 						HTTPStatus: http.StatusInternalServerError,
 						Log:        "loading obfuscated asset image",
-						Message:    "Unable to load obfuscated asset image.",
+						Message:    "无法加载脱敏后的图片。",
 					}
 				}
 				w.Header().Set("Content-Type", "image/jpeg")
@@ -191,7 +191,7 @@ func (s server) handleRepoResource(w http.ResponseWriter, r *http.Request) error
 			Err:        errors.New("URI must be accessing data, asset such as profile picture, thumbnail, preview image, transcode, motion-photo, or dl"),
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "determining requested resource",
-			Message:    "Invalid URI; unable to determine requested resource.",
+			Message:    "URI 无效，无法确定所请求的资源。",
 		}
 	}
 }
@@ -212,7 +212,7 @@ func (s server) serveDataFile(w http.ResponseWriter, r *http.Request, tl openedT
 			Err:        fmt.Errorf("no item found with data file: %s", dataFile),
 			HTTPStatus: http.StatusNotFound,
 			Log:        "finding item in database",
-			Message:    "Data file not found in database.",
+			Message:    "数据库中未找到该数据文件。",
 		}
 	}
 	if results.Items[0].DataType != nil {
@@ -316,7 +316,7 @@ func (s server) serveThumbnail(w http.ResponseWriter, r *http.Request, tl opened
 			Err:        err,
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "parsing Accept header",
-			Message:    "invalid syntax for Accept header",
+			Message:    "Accept 请求头格式无效。",
 		}
 	}
 
@@ -408,7 +408,7 @@ func (s server) motionPhoto(w http.ResponseWriter, r *http.Request, tl openedTim
 			return Error{
 				Err:        err,
 				HTTPStatus: http.StatusBadRequest,
-				Message:    "Invalid item ID",
+				Message:    "条目 ID 无效。",
 			}
 		}
 
@@ -425,7 +425,7 @@ func (s server) motionPhoto(w http.ResponseWriter, r *http.Request, tl openedTim
 			return Error{
 				Err:        fmt.Errorf("no search results for item with ID %d", itemID),
 				HTTPStatus: http.StatusNotFound,
-				Message:    "Item not found",
+				Message:    "未找到条目。",
 			}
 		}
 

@@ -16,7 +16,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 	<head>
 		<title>Timelinize</title>
 
@@ -122,13 +122,13 @@
 					<div class="d-flex">
 						<!-- Mobile menu toggler -->
 						<button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu"
-							aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
+							aria-controls="navbar-menu" aria-expanded="false" aria-label="切换导航">
 							<span class="navbar-toggler-icon"></span>
 						</button>
 			
 						<!-- Timelinize Logo! -->
 						<h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3 ps-2 ps-md-0 pt-0 pb-0">
-							<a href="/" title="Dashboard">
+							<a href="/" title="概览">
 								<img src="/resources/images/logo-light.svg" class="logo logo-light">
 								<img src="/resources/images/logo-dark.svg" class="logo logo-dark">
 							</a>
@@ -140,7 +140,7 @@
 						<!-- Notifications -->
 						<div class="nav-item dropdown d-flex me-3">
 							<a id="notifications-link" class="nav-link px-0" data-bs-toggle="dropdown" data-bs-auto-close="outside" tabindex="-1"
-								aria-label="Notifications" title="Notifications">
+								aria-label="通知" title="通知">
 								<svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24"
 									stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round"
 									stroke-linejoin="round">
@@ -152,7 +152,7 @@
 							<div class="dropdown-menu dropdown-menu-arrow dropdown-menu-end dropdown-menu-card" data-bs-theme="light">
 								<div class="card">
 									<div class="card-header">
-										<h3 class="card-title">Notifications</h3>
+										<h3 class="card-title">通知</h3>
 									</div>
 									<div id="notifications" class="list-group list-group-flush list-group-hoverable">
 										
@@ -164,7 +164,7 @@
 						<!-- Jobs -->
 						<div class="nav-item dropdown d-flex me-3">
 							<a id="jobs-link" class="nav-link px-0" data-bs-toggle="dropdown"
-								tabindex="-1" aria-label="Jobs" title="Jobs">
+								tabindex="-1" aria-label="任务" title="任务">
 								<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 									stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
 									class="icon icon-tabler icons-tabler-outline icon-tabler-blocks">
@@ -176,7 +176,7 @@
 							<div class="dropdown-menu dropdown-menu-arrow dropdown-menu-end dropdown-menu-card" data-bs-theme="light">
 								<div class="card">
 									<div class="card-header">
-										<h3 class="card-title">Jobs</h3>
+										<h3 class="card-title">任务</h3>
 									</div>
 									<div class="list-group list-group-flush list-group-hoverable recent-jobs-list">
 
@@ -188,7 +188,7 @@
 						<!-- User information -->
 						<div class="nav-item dropdown">
 							<a class="nav-link d-flex lh-1 px-2 p-0" data-bs-toggle="dropdown"
-								aria-label="Open user menu">
+								aria-label="打开用户菜单">
 								<span id="repo-owner-avatar"></span>
 								<div class="d-none d-sm-block ps-2">
 									<div id="repo-owner-name"></div>
@@ -196,10 +196,10 @@
 								</div>
 							</a>
 							<div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow" data-bs-theme="light">
-								<a class="dropdown-item profile-link">Profile</a>
-								<a href="/settings" class="dropdown-item">Settings</a>
+								<a class="dropdown-item profile-link">个人资料</a>
+								<a href="/settings" class="dropdown-item">设置</a>
 								<div class="dropdown-divider"></div>
-								<a class="dropdown-item" onclick="closeRepository()">Log Out</a>
+								<a class="dropdown-item" onclick="closeRepository()">退出登录</a>
 							</div>
 						</div>
 			
@@ -213,7 +213,7 @@
 									<line x1="12" y1="5" x2="12" y2="19" />
 									<line x1="5" y1="12" x2="19" y2="12" />
 								</svg>
-								<span class="d-none d-sm-inline-block">Import</span>
+								<span class="d-none d-sm-inline-block">导入</span>
 							</a>
 							<div class="dropdown-menu dropdown-menu-end" data-bs-theme="light">
 								<a href="/import" class="dropdown-item">
@@ -240,13 +240,13 @@
 											<path d="M6 16v.01" />
 										</svg>
 										<div>
-											<h4 class="mb-1">Files on computer</h4>
-											<div class="text-secondary small">Import files or folders already on your computer</div>
+											<h4 class="mb-1">本机文件</h4>
+											<div class="text-secondary small">导入电脑上已有的文件或文件夹</div>
 										</div>
 									</div>
 								</a>
 								<a class="dropdown-item disabled position-relative">
-									<div class="ribbon bg-secondary">WIP</div>
+									<div class="ribbon bg-secondary">开发中</div>
 									<div class="d-flex">
 										<!-- <svg xmlns="http://www.w3.org/2000/svg"
 											class="icon dropdown-item-icon icon-tabler icon-tabler-cloud-rain" width="24"
@@ -265,13 +265,13 @@
 											<path d="M9 19l3 3l3 -3" />
 										</svg>
 										<div>
-											<h4 class="mb-1">Online data</h4>
-											<div class="text-secondary small">Download from an online account or service</div>
+											<h4 class="mb-1">在线数据</h4>
+											<div class="text-secondary small">从在线账户或服务下载数据</div>
 										</div>
 									</div>
 								</a>
 								<a class="dropdown-item disabled position-relative">
-									<div class="ribbon bg-secondary">WIP</div>
+									<div class="ribbon bg-secondary">开发中</div>
 									<div class="d-flex">
 										<svg xmlns="http://www.w3.org/2000/svg" class="icon dropdown-item-icon icon-tabler icon-tabler-forms" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
 											<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
@@ -283,8 +283,8 @@
 											<path d="M13 12h.01"></path>
 										</svg>
 										<div>
-											<h4 class="mb-0">Manual input</h4>
-											<div class="text-secondary small">Add new content manually</div>
+											<h4 class="mb-0">手动录入</h4>
+											<div class="text-secondary small">手动添加新内容</div>
 										</div>
 									</div>						
 								</a>
@@ -315,7 +315,7 @@
 											</svg>
 										</span>
 										<span class="nav-link-title">
-											Explore
+											浏览
 										</span>
 									</a>
 									<div class="dropdown-menu dropdown-menu-card"
@@ -341,10 +341,9 @@
 																	<circle cx="4" cy="16" r="1"></circle>
 																	<circle cx="20" cy="8" r="1"></circle>
 																</svg>
-																Timeline
+																时间线
 															</h4>
-															<div class="text-secondary">All your items grouped semantically on a single
-																timeline</div>
+															<div class="text-secondary">按语义分组，在同一条时间线上查看所有条目</div>
 														</a>
 			
 														<a href="/map" class="list-group-item list-group-item-action" data-preview="map.png">
@@ -363,10 +362,9 @@
 																	<line x1="9" y1="4" x2="9" y2="17"></line>
 																	<line x1="15" y1="15" x2="15" y2="20"></line>
 																</svg>
-																Map
+																地图
 															</h4>
-															<div class="text-secondary">Visualize items on an interactive map of the
-																world</div>
+															<div class="text-secondary">在交互式世界地图上查看条目</div>
 														</a>
 			
 														<a href="/conversations" class="list-group-item list-group-item-action" data-preview="conversations.png">
@@ -383,10 +381,9 @@
 																	<path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2">
 																	</path>
 																</svg>
-																Conversations
+																对话
 															</h4>
-															<div class="text-secondary">Follow connections with people across all kinds
-																of chats and messages</div>
+															<div class="text-secondary">跨聊天和消息查看与他人的联系</div>
 														</a>
 			
 														<a href="/gallery" class="list-group-item list-group-item-action" data-preview="gallery.png">
@@ -402,10 +399,9 @@
 																	<rect x="4" y="14" width="6" height="6" rx="1"></rect>
 																	<rect x="14" y="14" width="6" height="6" rx="1"></rect>
 																</svg>
-																Gallery
+																相册
 															</h4>
-															<div class="text-secondary">Browse through a rich display of photos and
-																videos</div>
+															<div class="text-secondary">浏览照片和视频</div>
 														</a>
 			
 														<!-- TODO: calendar view... someday -->
@@ -450,7 +446,7 @@
 											</svg>
 										</span>
 										<span class="nav-link-title">
-											Items
+											条目
 										</span>
 									</a>
 								</li>
@@ -469,7 +465,7 @@
 											</svg>
 										</span>
 										<span class="nav-link-title">
-											Entities
+											实体
 										</span>
 									</a>
 								</li>
@@ -493,7 +489,7 @@
 					<div class="row text-center align-items-center flex-row-reverse">
 						<div class="col-lg-auto ms-lg-auto">
 							<ul class="list-inline list-inline-dots mb-0">
-								<li class="list-inline-item">Development Preview</li>
+								<li class="list-inline-item">开发预览版</li>
 								<li class="list-inline-item"><a href="https://discord.com/channels/1063526777844158535/1063526778309722233" class="link-secondary" target="_blank">Discord</a></li>
 							</ul>
 						</div>
@@ -501,8 +497,7 @@
 							<ul class="list-inline list-inline-dots mb-0">
 								<li class="list-inline-item">
 									Timelinize &copy;
-									<a href="https://dyanim.com" class="link-secondary">Dyanim, LLC</a>.
-									All rights reserved.
+									<a href="https://dyanim.com" class="link-secondary">Dyanim, LLC</a>。保留所有权利。
 								</li>
 							</ul>
 						</div>

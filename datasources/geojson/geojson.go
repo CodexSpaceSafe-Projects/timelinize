@@ -44,7 +44,7 @@ func init() {
 		Name:            "geojson",
 		Title:           "GeoJSON",
 		Icon:            "geojson.svg",
-		Description:     "GeoJSON files containing a collection of points",
+		Description:     "包含一组地点坐标的 GeoJSON 文件。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

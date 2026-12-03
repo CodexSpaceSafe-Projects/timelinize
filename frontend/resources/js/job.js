@@ -55,9 +55,7 @@ async function jobPageMain() {
 	let chartOptions = {};
 
 	if (!elem.chart) {
-		elem.chart = echarts.init(elem/*, null, {
-			renderer: 'svg' // TODO: SVG is vector, so it scales when page is zoomed; see if it's performant enough
-		}*/);
+		elem.chart = echarts.init(elem, null, {locale: 'ZH'});
 
 		chartOptions = {
 			grid: {
@@ -89,7 +87,7 @@ async function jobPageMain() {
 			},
 			series: [
 				{
-					name: 'Job Throughput',
+					name: '任务处理速度',
 					type: 'line',
 					smooth: true,
 					showSymbol: false,

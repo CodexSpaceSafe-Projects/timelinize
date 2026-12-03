@@ -1,8 +1,8 @@
-# Assets license
+# 资源许可证
 
 ## firefox.svg
 
-From https://github.com/alrra/browser-logos.
+来源为 [browser-logos](https://github.com/alrra/browser-logos)。
 
 Copyright (c) Cătălin Mariș
 

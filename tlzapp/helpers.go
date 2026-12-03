@@ -121,7 +121,7 @@ func jsonEncodeErr(err error) error {
 		Err:        err,
 		HTTPStatus: http.StatusInternalServerError,
 		Log:        "Encoding JSON response",
-		Message:    "Our program has a bug. It wasn't able to respond with data in JSON format.",
+		Message:    "应用无法以 JSON 格式返回数据。",
 	}
 }
 

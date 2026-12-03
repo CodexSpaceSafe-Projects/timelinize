@@ -186,7 +186,7 @@ func (s *server) handleFileStat(w http.ResponseWriter, r *http.Request) error {
 			Err:        err,
 			HTTPStatus: status,
 			Log:        "stat'ing a file",
-			Message:    "Had trouble getting info about that file.",
+			Message:    "无法获取该文件的信息。",
 		}
 	}
 	var fullName string
@@ -211,7 +211,7 @@ func (server) handleLogs(w http.ResponseWriter, r *http.Request) error {
 			Err:        err,
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "upgrading request to websocket",
-			Message:    "This endpoint expects a WebSocket client.",
+			Message:    "此接口需要 WebSocket 客户端。",
 		}
 	}
 	defer conn.Close()
@@ -260,7 +260,7 @@ func (s *server) handleOpenRepo(w http.ResponseWriter, r *http.Request) error {
 				Err:        err,
 				HTTPStatus: http.StatusNotFound,
 				Log:        "repo folder does not exist",
-				Message:    "No timeline found.",
+				Message:    "未找到时间线。",
 				Data:       err,
 			}
 		}
@@ -268,7 +268,7 @@ func (s *server) handleOpenRepo(w http.ResponseWriter, r *http.Request) error {
 			Err:        err,
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "failure opening timeline",
-			Message:    "Failed to open that timeline.",
+			Message:    "无法打开该时间线。",
 			Data:       err,
 		}
 	}
@@ -409,10 +409,10 @@ func (server) handleFileListing(w http.ResponseWriter, r *http.Request) error {
 			Err:        err,
 			HTTPStatus: status,
 			Log:        "Accessing path",
-			Message:    fmt.Sprintf("We couldn't access that file path (%s).", listingReq.Path),
+			Message:    fmt.Sprintf("无法访问文件路径（%s）。", listingReq.Path),
 			Recommendations: []string{
-				"Make sure the file or folder exists.",
-				"Make sure permission is granted to access the file or folder.",
+				"请确认文件或文件夹存在。",
+				"请确认你有权访问该文件或文件夹。",
 			},
 		}
 	}
@@ -463,7 +463,7 @@ func (server) handleFileListing(w http.ResponseWriter, r *http.Request) error {
 			Err:        err,
 			HTTPStatus: http.StatusBadRequest,
 			Log:        "Reading directory",
-			Message:    "Unable to list the contents of that directory.",
+			Message:    "无法列出该文件夹的内容。",
 		}
 	}
 

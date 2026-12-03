@@ -1,4 +1,4 @@
-<title>New Item</title>
+<title>新建条目</title>
 <link rel="stylesheet" href="/resources/css/new.css">
 
 
@@ -15,7 +15,7 @@
 				<div class="row g-2 align-items-center">
 					<div class="col">
 						<h2 class="page-title">
-							Manual Entry
+							手动录入
 						</h2>
 					</div>
 				</div>
@@ -30,7 +30,7 @@
 						<div class="card">
 							<div class="card-header">
 								<h4 class="card-title">
-									Item 1
+									条目 1
 								</h4>
 							</div>
 
@@ -38,26 +38,26 @@
 								<div class="btn-group w-25" role="group">
 									<input type="radio" class="btn-check" name="btn-radio-basic" id="btn-radio-basic-2"
 										autocomplete="off" checked>
-									<label for="btn-radio-basic-2" type="button" class="btn">Text input</label>
+									<label for="btn-radio-basic-2" type="button" class="btn">文本输入</label>
 									<input type="radio" class="btn-check" name="btn-radio-basic" id="btn-radio-basic-1"
 										autocomplete="off">
-									<label for="btn-radio-basic-1" type="button" class="btn">File upload</label>
+									<label for="btn-radio-basic-1" type="button" class="btn">上传文件</label>
 								</div>
-								<textarea rows="5" class="form-control mt-3" placeholder="Content"></textarea>
+								<textarea rows="5" class="form-control mt-3" placeholder="内容"></textarea>
 							</div>
 
 							<div class="card-body">
 								<div class="row g-5 mb-4">
 									<div class="col-4">
-										<label class="form-label">Owner</label>
+										<label class="form-label">所有者</label>
 
 										<div class="input-group mb-2">
-											<select class="entity-input form-select form-control" placeholder="Name or contact info"></select>
-											<button class="btn" type="button">New...</button>
+											<select class="entity-input form-select form-control" placeholder="姓名或联系方式"></select>
+											<button class="btn" type="button">新建…</button>
 										</div>
 
 										<!-- <select class="entity-input form-select form-control" placeholder="Name or contact info"></select> -->
-										<small class="form-hint">Who owns or created this item?</small>
+										<small class="form-hint">谁拥有或创建了此条目？</small>
 									</div>
 								</div>
 
@@ -66,13 +66,12 @@
 										<div>
 											<label class="form-label">ID</label>
 											<input type="text" class="form-control">
-											<small class="form-hint">A unique name or number with which this item has been
-												referred to.</small>
+											<small class="form-hint">用来指代此条目的唯一名称或编号。</small>
 										</div>
 									</div>
 									<div class="col-sm-6 col-md-3">
 										<div class="mb-3">
-											<label class="form-label">Type of item</label>
+											<label class="form-label">条目类型</label>
 											<select name="classification" class="form-control form-select">
 												<option></option>
 											</select>
@@ -80,7 +79,7 @@
 									</div>
 									<div class="col-sm-6 col-md-4">
 										<div class="mb-3">
-											<label class="form-label mb-3">Flag</label>
+											<label class="form-label mb-3">标记</label>
 											<button class="switch-icon switch-icon-scale"
 												data-bs-toggle="switch-icon">
 												<span class="switch-icon-a text-secondary">
@@ -110,7 +109,7 @@
 													</svg>
 												</span>
 											</button>
-											(TODO: more...)
+											（更多选项待实现）
 										</div>
 									</div>
 								</div>
@@ -118,18 +117,18 @@
 
 								<div class="row g-5 mb-4">
 									<div class="col-sm-4 col-md-4">
-										<label class="form-label required">Timestamp</label>
+										<label class="form-label required">时间戳</label>
 										<div id="timestamp"></div>
-										<small class="form-hint mt-2">Be as specific as possible, or use a range if a precise date is not known.</small>
+										<small class="form-hint mt-2">请尽量填写准确时间。如果无法确定，可使用时间范围。</small>
 
 									</div>
 									<div class="col-sm-4 col-md-4">
-										<label class="form-label">Ending timestamp</label>
+										<label class="form-label">结束时间</label>
 										<div id="timespan"></div>
-										<small class="form-hint mt-2">If the data spans a time period (such as a vocation), fill out its end date here.</small>
+										<small class="form-hint mt-2">如果数据涵盖一段时间（例如一次度假），请在此填写结束日期。</small>
 									</div>
 									<div class="col-sm-4 col-md-4">
-										<label class="form-label">Time uncertainty</label>
+										<label class="form-label">时间误差</label>
 										<div class="row">
 											<div class="col-4">
 												<input type="number" class="form-control" min="0">
@@ -137,15 +136,15 @@
 											<div class="col-5">
 												<select class="form-control form-select">
 													<option></option>
-													<option>minutes</option>
-													<option>hours</option>
-													<option>days</option>
-													<option>months</option>
-													<option>years</option>
+													<option value="minutes">分钟</option>
+													<option value="hours">小时</option>
+													<option value="days">天</option>
+													<option value="months">个月</option>
+													<option value="years">年</option>
 												</select>
 											</div>
 										</div>
-										<small class="form-hint mt-2">Indicate if the time may be off by some amount.</small>
+										<small class="form-hint mt-2">如果时间可能存在偏差，请注明误差范围。</small>
 									</div>
 								</div>
 
@@ -158,15 +157,15 @@
 
 									<div class="col-sm-3 col-md-3">
 										<div class="mb-3">
-											<label class="form-label">Latitude</label>
+											<label class="form-label">纬度</label>
 											<input type="text" class="form-control">
 										</div>
 										<div class="mb-3">
-											<label class="form-label">Longitude</label>
+											<label class="form-label">经度</label>
 											<input type="text" class="form-control">
 										</div>
 										<div class="mb-3">
-											<label class="form-label">Location uncertainty</label>
+											<label class="form-label">位置误差</label>
 											<div class="row">
 												<div class="col-5">
 													<input type="number" class="form-control" min="0">
@@ -174,17 +173,17 @@
 												<div class="col-7">
 													<select class="form-control form-select">
 														<option></option>
-														<option>feet</option>
-														<option>meters</option>
-														<option>miles</option>
-														<option>kilometers</option>
+														<option value="feet">英尺</option>
+														<option value="meters">米</option>
+														<option value="miles">英里</option>
+														<option value="kilometers">千米</option>
 													</select>
 												</div>
 											</div>
-											<small class="form-hint mt-2">Approximate coordinate precision, if known.</small>
+											<small class="form-hint mt-2">如已知坐标精度，请填写近似值。</small>
 										</div>
 										<div>
-											<label class="form-label">Altitude</label>
+											<label class="form-label">海拔</label>
 											<div class="row">
 												<div class="col-6">
 													<input type="number" class="form-control">
@@ -192,8 +191,8 @@
 												<div class="col-6">
 													<select class="form-control form-select">
 														<option></option>
-														<option>feet</option>
-														<option>meters</option>
+														<option value="feet">英尺</option>
+														<option value="meters">米</option>
 													</select>
 												</div>
 											</div>
@@ -229,7 +228,7 @@
 			$$('[name=classification]').forEach(el => {
 				const opt = document.createElement('option');
 				opt.value = key;
-				opt.innerText = classes[key].labels[0];
+				opt.innerText = classInfo(key).labels[0];
 				el.append(opt);
 			});
 		}
@@ -253,14 +252,14 @@
 				buttons: [
 					{
 						content(dp) {
-							return 'Year-Month'
+							return '年月'
 						},
 						onClick(dp) {
 							dp.update({
 								timepicker: false,
 								minView: 'months',
 								view: 'months',
-								dateFormat: 'MMMM yyyy'
+								dateFormat: 'yyyy年MMMM'
 							});
 							$$('.air-datepicker-button', dp.$buttons).forEach(el => {
 								if (el.classList.contains('datepicker-time-toggle')) {
@@ -271,14 +270,14 @@
 					},
 					{
 						content(dp) {
-							return 'Year'
+							return '年份'
 						},
 						onClick(dp) {
 							dp.update({
 								timepicker: false,
 								minView: 'years',
 								view: 'years',
-								dateFormat: 'yyyy'
+								dateFormat: 'yyyy年'
 							});
 							$$('.air-datepicker-button', dp.$buttons).forEach(el => {
 								if (el.classList.contains('datepicker-time-toggle')) {
@@ -289,7 +288,7 @@
 					},
 					{
 						content(dp) {
-							return 'Full date'
+							return '完整日期'
 						},
 						onClick(dp) {
 							dp.update({

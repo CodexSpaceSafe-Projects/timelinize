@@ -22,6 +22,47 @@
 const DateTime = luxon.DateTime;
 const Interval = luxon.Interval;
 const Duration = luxon.Duration;
+const appLocale = 'zh-CN';
+luxon.Settings.defaultLocale = appLocale;
+
+const itemClassLabels = {
+	message: '消息',
+	email: '电子邮件',
+	social: '社交媒体',
+	location: '位置',
+	media: '媒体',
+	collection: '集合',
+	note: '笔记',
+	document: '文档',
+	bookmark: '书签',
+	page_view: '网页浏览',
+	event: '事件'
+};
+
+const dataSourceLabels = {
+	apple_contacts: 'Apple 通讯录',
+	apple_photos: 'Apple 照片',
+	calendar: '日历',
+	contact_list: '联系人列表',
+	email: '电子邮件',
+	generic: '通用文件',
+	google_location: 'Google 位置记录',
+	google_photos: 'Google 相册',
+	gpx: 'GPS 交换格式（GPX）',
+	kml: 'Keyhole（KML）',
+	media: '媒体',
+	sms_backup_restore: '短信备份与恢复'
+};
+
+function dataSourceLabel(name, fallback = name) {
+	return Object.hasOwn(dataSourceLabels, name) ? dataSourceLabels[name] : fallback;
+}
+
+const tomSelectMessages = {
+	no_results: () => '<div class="no-results">没有匹配结果</div>',
+	loading: () => '<div class="spinner" role="status" aria-label="正在加载"></div>',
+	option_create: (data, escape) => '<div class="create">添加 <strong>' + escape(data.input) + '</strong></div>'
+};
 
 
 // Tabler 1.2.0 moved/hid the bootstrap variable and the prior tabler variable into a new global... see https://github.com/tabler/tabler/issues/2273#issuecomment-2816833153
@@ -122,17 +163,17 @@ const tlz = {
 			if (item?.data_type?.startsWith("image/")) {
 				return {
 					icon: iconMap.media_image,
-					label: info.labels[0] + " (image)"
+					label: info.labels[0] + "（图片）"
 				};
 			} else if (item?.data_type?.startsWith("video/")) {
 				return {
 					icon: iconMap.media_video,
-					label: info.labels[0] + " (video)"
+					label: info.labels[0] + "（视频）"
 				};
 			} else if (item?.data_type?.startsWith("audio/")) {
 				return {
 					icon: iconMap.media_audio,
-					label: info.labels[0] + " (audio)"
+					label: info.labels[0] + "（音频）"
 				};
 			}
 		}
@@ -144,22 +185,28 @@ const tlz = {
 	},
 
 	attributeLabels: {
-		"_entity": "Entity ID",
-		"email_address": "Email address",
-		"phone_number": "Phone number",
+		"_entity": "实体 ID",
+		"address": "地址",
+		"birth_date": "出生日期",
+		"birth_place": "出生地点",
+		"coordinate": "坐标",
+		"gender": "性别",
+		"website": "网站",
+		"email_address": "电子邮件地址",
+		"phone_number": "电话号码",
 		"facebook_username": "Facebook",
-		"facebook_name": "Name on Facebook",
-		"google_photos_name": "Name on Google Photos",
+		"facebook_name": "Facebook 显示名称",
+		"google_photos_name": "Google 相册显示名称",
 		"instagram_username": "Instagram",
-		"instagram_name": "Name on Instagram",
-		"instagram_bio": "Instagram bio",
+		"instagram_name": "Instagram 显示名称",
+		"instagram_bio": "Instagram 个人简介",
 		"strava_athlete_id": "Strava",
 		"telegram_id": "Telegram",
 		"twitter_username": "Twitter",
-		"google_location_device": "Google Location Device",
-		"url": "Website",
+		"google_location_device": "Google 位置记录设备",
+		"url": "网站",
 		"twitter_id": "Twitter ID",
-		"twitter_location": "Location in Twitter bio",
+		"twitter_location": "Twitter 个人资料中的位置",
 	},
 
 	colorClasses: [
@@ -332,7 +379,22 @@ function initMapSingleton() {
 	tlz.map = new mapboxgl.Map({
 		container: document.createElement('div'),
 		style: `mapbox://styles/mapbox/standard?optimized=true`,
-		antialias: true
+		antialias: true,
+		language: appLocale,
+		locale: {
+			'AttributionControl.ToggleAttribution': '切换地图署名',
+			'FullscreenControl.Enter': '进入全屏',
+			'FullscreenControl.Exit': '退出全屏',
+			'GeolocateControl.FindMyLocation': '查找我的位置',
+			'GeolocateControl.LocationNotAvailable': '无法获取位置',
+			'Map.Title': '地图',
+			'NavigationControl.ResetBearing': '重置方向',
+			'NavigationControl.ZoomIn': '放大',
+			'NavigationControl.ZoomOut': '缩小',
+			'ScrollZoomBlocker.CmdMessage': '按住 ⌘ 并滚动可缩放地图',
+			'ScrollZoomBlocker.CtrlMessage': '按住 Ctrl 并滚动可缩放地图',
+			'TouchPanBlocker.Message': '请用双指移动地图'
+		}
 	});
 	tlz.map._container.id = 'map'; // the container element we specified above in the Map constructor is stored at tlz.map._container
 	tlz.map.tl_navControl = new mapboxgl.NavigationControl();
@@ -517,14 +579,14 @@ function renderFilterDropdown(containerEl, title, loadKey) {
 	menu.append(cloneTemplate('#tpl-dropdown-toggles'));
 
 	// append the data sources
-	const data = load(loadKey);
-	if (title == "Types") {
-		data[""] = {title: "Unknown"};
+	const data = {...load(loadKey)};
+	if (loadKey === 'item_classes') {
+		data[""] = {};
 	}
 	for (const key in data) {
 		const elem = cloneTemplate('#tpl-dropdown-checkbox');
 		$('input', elem).value = key;
-		elem.append(document.createTextNode(data[key].title || data[key].labels[0]));
+		elem.append(document.createTextNode(loadKey === 'item_classes' ? classInfo(key).labels[0] : dataSourceLabel(key, data[key].title)));
 		menu.append(elem);
 	}
 
@@ -542,7 +604,7 @@ async function newDataSourceSelect(selectEl, options) {
 	for (const ds of dsList) {
 		const optEl = document.createElement('option');
 		optEl.value = ds.name;
-		optEl.innerText = ds.title;
+		optEl.innerText = dataSourceLabel(ds.name, ds.title);
 		optEl.dataset.customProperties = `<img src="/ds-image/${ds.name}">`;
 		$(selectEl).append(optEl);
 	}
@@ -557,6 +619,7 @@ async function newDataSourceSelect(selectEl, options) {
 	const ts = new TomSelect($(selectEl), {
 		maxItems: options?.maxItems,
 		render: {
+			...tomSelectMessages,
 			item: renderTomSelectItemAndOption,
 			option: renderTomSelectItemAndOption
 		}
@@ -583,13 +646,13 @@ async function newDataSourceSelect(selectEl, options) {
 function setDateInputPlaceholder(containerEl) {
 	const dateInput = $('.date-input', containerEl);
 	if (dateInput.datepicker.opts.range) {
-		dateInput.placeholder = "Date range";
+		dateInput.placeholder = "日期范围";
 	} else {
-		dateInput.placeholder = "Date";
+		dateInput.placeholder = "日期";
 	}
 	const sortInput = $('.date-sort', containerEl);
 	if (sortInput?.value == "NEAR") {
-		dateInput.placeholder = "Target date";
+		dateInput.placeholder = "目标日期";
 	}
 }
 
@@ -628,22 +691,22 @@ function newDatePicker(opts) {
 		...opts.passthru,
 		container: opts?.passthru?.container || tpl, // this is necessary if the <body> tag is fixed (doesn't scroll), so we choose a container that will scroll with the input element
 		locale: {
-			days: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-			daysShort: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
-			daysMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-			months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-			monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-			today: 'Today',
-			clear: 'Clear',
-			dateFormat: 'MM/dd/yyyy',
-			timeFormat: 'hh:mm aa',
-			firstDay: 0
+			days: ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'],
+			daysShort: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'],
+			daysMin: ['日', '一', '二', '三', '四', '五', '六'],
+			months: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
+			monthsShort: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+			today: '今天',
+			clear: '清除',
+			dateFormat: 'yyyy-MM-dd',
+			timeFormat: 'HH:mm',
+			firstDay: 1
 		},
 		buttons: opts?.passthru?.buttons || [],
 		multipleDatesSeparator: opts?.passthru?.multipleDatesSeparator || ' - ',
 		navTitles: opts?.passthru?.navTitles || {
-			days: '<span><strong>MMMM</strong> <span class="text-secondary">yyyy</span></span>',
-			months: '<strong>yyyy</strong>'
+			days: '<span><span class="text-secondary">yyyy年</span><strong>MMMM</strong></span>',
+			months: '<strong>yyyy年</strong>'
 		},
 		onShow(isFinished) {
 			if (isFinished) return false;
@@ -668,7 +731,7 @@ function newDatePicker(opts) {
 		dpOpts.buttons.push({
 			className: 'datepicker-time-toggle',
 			content(dp) {
-				return dp.opts.timepicker ? 'Disable time' : 'Enable time'
+				return dp.opts.timepicker ? '取消选择时间' : '选择时间'
 			},
 			onClick(dp) {
 				let viewDate = dp.viewDate;
@@ -690,7 +753,7 @@ function newDatePicker(opts) {
 	if (opts.rangeToggle) {
 		dpOpts.buttons.push({
 			content(dp) {
-				return dp.opts.range ? 'Disable range' : 'Enable range';
+				return dp.opts.range ? '使用单个日期' : '使用日期范围';
 			},
 			onClick(dp) {
 				// toggle range support in date picker, and deselect second date
@@ -728,7 +791,7 @@ function newDatePicker(opts) {
 	if (!opts.noApply) {
 		dpOpts.buttons.push({
 			content() {
-				return '<b>Apply</b>';
+				return '<b>应用</b>';
 			},
 			onClick(dp) {
 				dp.hide();
@@ -779,7 +842,7 @@ async function newFilePicker(name, options) {
 		$('.file-picker-col-size', filePicker).remove();
 	}
 
-	$('.file-picker-mount-points', filePicker).innerHTML = '<span class="dropdown-header">Mount points</span>';
+	$('.file-picker-mount-points', filePicker).innerHTML = '<span class="dropdown-header">挂载点</span>';
 
 	// populate file picker roots dropdown
 	const roots = await app.FileSelectorRoots();
@@ -1101,7 +1164,7 @@ function itemImgSrc(item, thumbnail = false) {
 }
 
 function entityDisplayNameAndAttr(entity) {
-	const unknown = "(unknown)";
+	const unknown = "（未知）";
 	const attrValue = entity?.attribute?.alt_value || entity?.attribute?.value;
 	const result = {
 		name: entity?.name || attrValue || unknown,
@@ -1145,8 +1208,8 @@ function avatar(colored, entity, classes) {
 function initials(name) {
 	if (!name) return "";
 	
-	// match only sequences of alphanumeric characters
-	const regex = /[A-Za-z0-9]+/g;
+	// Treat each Han character as one initial and keep other letters and digits grouped.
+	const regex = /\p{Script=Han}|(?:(?!\p{Script=Han})[\p{L}\p{N}])+/gu;
 	let matches = name.split('@')[0].match(regex); // only consider username portion of email addresses
 	if (matches) {
 		name = matches.join(" ").trim();
@@ -1180,7 +1243,7 @@ function humanizeBytes(size) {
 		return "";
 	}
 	var i = size == 0 ? 0 : Math.floor(Math.log(size) / Math.log(1024));
-	return (size / Math.pow(1024, i)).toFixed(2) * 1 + ' ' + ['bytes', 'KB', 'MB', 'GB', 'TB', 'PB'][i];
+	return (size / Math.pow(1024, i)).toFixed(2) * 1 + ' ' + ['字节', 'KB', 'MB', 'GB', 'TB', 'PB'][i];
 }
 
 
@@ -1224,16 +1287,16 @@ function itemTimestampDisplay(item, endItem) {
 		if (itvl.hasSame('hour')) {
 			result = {
 				dateTime: `${dt.toLocaleString(DateTime.DATE_MED_WITH_WEEKDAY)} ${dt.toLocaleString(DateTime.TIME_WITH_SECONDS)}`,
-				weekdayDate: `${dt.weekdayLong}, ${dt.toLocaleString(DateTime.DATE_MED)}`,
-				dateWithWeekday: `${dt.toLocaleString(DateTime.DATE_MED)} (${dt.weekdayLong})`,
-				time: `${dt.hour % 12} o'clock` // TODO: have it be like "1pm" instead of "13 o'clock"
+				weekdayDate: `${dt.toLocaleString(DateTime.DATE_MED)} ${dt.weekdayLong}`,
+				dateWithWeekday: `${dt.toLocaleString(DateTime.DATE_MED)}（${dt.weekdayLong}）`,
+				time: `${dt.hour}时`
 			};
 			result.timeWithZone = `${result.time} ${dt.toFormat("ZZZZ")}`;
 		} else {
 			if (itvl.hasSame('day')) {
 				result.dateTime = `${dt.toLocaleString(DateTime.DATE_MED_WITH_WEEKDAY)}`;
-				result.weekdayDate = `${dt.weekdayLong}, ${dt.toLocaleString(DateTime.DATE_MED)}`,
-				result.dateWithWeekday = `${dt.toLocaleString(DateTime.DATE_MED)} (${dt.weekdayLong})`;
+				result.weekdayDate = `${dt.toLocaleString(DateTime.DATE_MED)} ${dt.weekdayLong}`,
+				result.dateWithWeekday = `${dt.toLocaleString(DateTime.DATE_MED)}（${dt.weekdayLong}）`;
 			} else if (itvl.hasSame('month')) {
 				result.dateTime = `${dt.monthLong} ${dt.year}`;
 				result.weekdayDate = `${dt.monthLong} ${dt.year}`,
@@ -1247,8 +1310,8 @@ function itemTimestampDisplay(item, endItem) {
 	} else {
 		result = {
 			dateTime: `${dt.toLocaleString(DateTime.DATETIME_MED_WITH_WEEKDAY)} ${dt.toFormat("ZZZZ")}`,
-			weekdayDate: `${dt.weekdayLong}, ${dt.toLocaleString(DateTime.DATE_MED)}`,
-			dateWithWeekday: `${dt.toLocaleString(DateTime.DATE_MED)} (${dt.weekdayLong})`,
+			weekdayDate: `${dt.toLocaleString(DateTime.DATE_MED)} ${dt.weekdayLong}`,
+			dateWithWeekday: `${dt.toLocaleString(DateTime.DATE_MED)}（${dt.weekdayLong}）`,
 			time: dt.toLocaleString(DateTime.TIME_SIMPLE),
 		};
 		result.timeWithZone = `${result.time} ${dt.toFormat("ZZZZ")}`;
@@ -1300,7 +1363,7 @@ function itemTimestampDisplay(item, endItem) {
 function itemContentElement(item, opts) {
 	function noContentElem() {
 		let noContent = document.createElement('div');
-		noContent.innerText = "Item has no content";
+		noContent.innerText = "此条目没有内容";
 		noContent.classList.add('content', 'd-flex', 'justify-content-center', 'align-items-center', 'bg-muted-lt', 'py-5');
 		return noContent;
 	}
@@ -1355,7 +1418,7 @@ function itemContentElement(item, opts) {
 	{
 		const wrapInLoaderContainer = function(container, mediaTag, readyEvent) {
 			const loaderSupercontainer = cloneTemplate('#loader-container');
-			$('.loading-message', loaderSupercontainer).innerText = "Rendering preview";
+			$('.loading-message', loaderSupercontainer).innerText = "正在生成预览";
 
 			// prepend the img tag to the supercontainer since it's (probably)
 			// lazy-loaded, and it has to be on the DOM to try loading -- then
@@ -1581,7 +1644,7 @@ function itemContentElement(item, opts) {
 			const objectTag = document.createElement('object');
 			objectTag.type = item.data_type;
 			objectTag.data = `/repo/${item.repo_id}/${item.data_file}#zoom=FitH`;
-			objectTag.innerHTML = "<p>Could not render PDF.</p>";
+			objectTag.innerHTML = "<p>无法显示 PDF。</p>";
 
 			const divContainer = document.createElement('div');
 			divContainer.classList.add('ratio', 'ratio-4x3');
@@ -1592,7 +1655,7 @@ function itemContentElement(item, opts) {
 		else
 		{
 			const elem = noContentElem();
-			elem.innerText = "Unsupported format";
+			elem.innerText = "不支持的格式";
 			if (item.data_type) {
 				elem.innerText += ` (${item.data_type})`;
 			}
@@ -1943,7 +2006,7 @@ function renderMessageItem(item, options) {
 	$('.message-timestamp', elem).innerText = `${dt.toLocaleString(DateTime.DATETIME_MED)} ${dt.toFormat("ZZZZ")}`;
 	$('.message-avatar', elem).innerHTML = avatar(true, item.entity);
 	$('.data-source-icon', elem).style.backgroundImage = `url('/ds-image/${item.data_source_name}')`;
-	$('.data-source-icon', elem).title = item.data_source_title;
+	$('.data-source-icon', elem).title = dataSourceLabel(item.data_source_name, item.data_source_title);
 	$('.data-source-icon', elem).dataset.bsToggle = "tooltip";
 	$('.view-item-link', elem).href = `/items/${item.repo_id}/${item.id}`;
 	$('.view-entity-link', elem).href = `/entities/${item.repo_id}/${item.entity.id}`;
@@ -1996,12 +2059,12 @@ function renderMessageItem(item, options) {
 
 		// TODO: put these somewhere more permanent
 		const reactionLabels = {
-			"\u2764\uFE0F": "Love", // ❤️ but red
-			"👍": "Like",
-			"👎": "Dislike",
-			"😂": "Laugh",
-			"\u203C\uFE0F": "Emphasis", // ‼️ but red
-			"❓": "Question",
+			"\u2764\uFE0F": "喜爱", // ❤️ but red
+			"👍": "赞",
+			"👎": "不喜欢",
+			"😂": "大笑",
+			"\u203C\uFE0F": "强调", // ‼️ but red
+			"❓": "疑问",
 		};
 
 		// render any reactions we accumulated
@@ -2326,7 +2389,7 @@ function itemPreviews(items) {
 	}
 
 	if (more > 0) {
-		container.innerHTML += `<div class="more">+${more} more</div>`;
+		container.innerHTML += `<div class="more">另有 ${more} 项</div>`;
 	}
 
 	return container;
@@ -2425,6 +2488,7 @@ function newEntitySelect(element, maxItems, noWrap) {
 			});
 		},
 		render: {
+			...tomSelectMessages,
 			item: tomSelectRenderItemAndOption,
 			option: tomSelectRenderItemAndOption
 		}
@@ -2585,7 +2649,7 @@ async function queryStringToFilter() {
 	const qs = new URLSearchParams(window.location.search);
 
 	// display page numbers
-	$$('.page-number').forEach((el) => el.innerText = `Page ${currentPageNum()}`);
+	$$('.page-number').forEach((el) => el.innerText = `第 ${currentPageNum()} 页`);
 
 	// date filter
 	// TODO: persist date to session storage, so that if there's no date in qs, we can reuse the last date settings the user picked

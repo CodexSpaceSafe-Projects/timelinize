@@ -1,4 +1,4 @@
-<title>Gallery</title>
+<title>相册</title>
 <link rel="stylesheet" href="/resources/css/gallery.css">
 
 
@@ -7,7 +7,7 @@
 		<div class="row">
 			<div id="filter-column" class="col-sm-4 col-lg-3">
 				<div class="page-pretitle">
-					Explore
+					浏览
 				</div>
 				<h2 class="page-title mb-4">
 					<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-photo"
@@ -19,7 +19,7 @@
 						<path d="M4 15l4 -4a3 5 0 0 1 3 0l5 5"></path>
 						<path d="M14 14l1 -1a3 5 0 0 1 3 0l2 2"></path>
 					</svg>
-					Gallery
+					相册
 				</h2>
 
 
@@ -27,39 +27,39 @@
 					
 					<!-- Date picker goes here -->
 
-					<label class="form-label">Search</label>
+					<label class="form-label">搜索</label>
 					<div class="mb-4">
-						<input type="text" class="semantic-text-search form-control" placeholder="Keywords or description">
+						<input type="text" class="semantic-text-search form-control" placeholder="关键词或描述">
 					</div>
 					
-					<label class="form-label">Person</label>
+					<label class="form-label">人员</label>
 					<div class="mb-4">
-						<select type="text" class="entity-input form-select" placeholder="Name or contact info">
+						<select type="text" class="entity-input form-select" placeholder="姓名或联系方式">
 						</select>
 					</div>
 
-					<div class="subheader mb-2">Media format</div>
+					<div class="subheader mb-2">媒体格式</div>
 					<div class="mb-4">
 						<label class="form-check form-switch">
 							<input type="checkbox" class="form-check-input" id="format-images" checked>
-							<span class="form-check-label">Images</span>
+							<span class="form-check-label">图片</span>
 						</label>
 						<label class="form-check form-switch">
 							<input type="checkbox" class="form-check-input" id="format-videos" checked>
-							<span class="form-check-label">Videos</span>
+							<span class="form-check-label">视频</span>
 						</label>
 					</div>
 
-					<div class="subheader mb-2">Include</div>
+					<div class="subheader mb-2">包含</div>
 					<div class="mb-4">
 						<label class="form-check">
 							<input type="checkbox" class="form-check-input" id="include-attachments"
 								value="message" checked>
-							<span class="form-check-label">Attachments</span>
+							<span class="form-check-label">上一页</span>
 						</label>
 					</div>
 
-					<select multiple class="tl-data-source form-select mb-3" placeholder="Data sources" autocomplete="off">
+					<select multiple class="tl-data-source form-select mb-3" placeholder="数据来源" autocomplete="off">
 
 					</select>
 
@@ -121,10 +121,10 @@
 							<path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
 							<polyline points="15 6 9 12 15 18"></polyline>
 						</svg>
-						<span class="d-none d-xl-block">Prev</span>
+						<span class="d-none d-xl-block">下一页</span>
 					</a>
 					<a class="btn btn-next">
-						<span class="d-none d-xl-block">Next</span>
+						<span class="d-none d-xl-block">查看详情</span>
 						<svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-chevron-right"
 							width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
 							fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -133,15 +133,15 @@
 						</svg>
 					</a>
 				</div>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 			</div>
 			<div class="modal-body">
 				<div id="modal-preview-content">
 				</div>
 			</div>
 			<div class="modal-footer">
-				<button type="button" class="btn me-auto" data-bs-dismiss="modal">Close</button>
-				<a class="btn btn-primary"  data-bs-dismiss="modal">View details</a>
+				<button type="button" class="btn me-auto" data-bs-dismiss="modal">关闭</button>
+				<a class="btn btn-primary"  data-bs-dismiss="modal">导入数据</a>
 			</div>
 		</div>
 	</div>

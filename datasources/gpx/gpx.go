@@ -41,7 +41,7 @@ func init() {
 		Name:            "gpx",
 		Title:           "GPS Exchange",
 		Icon:            "gpx.svg",
-		Description:     "A .gpx file or folder of .gpx files containing location tracks",
+		Description:     "包含位置轨迹的 .gpx 文件，或存放这类文件的文件夹。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

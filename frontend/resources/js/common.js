@@ -27,16 +27,15 @@ on('submit', 'form', e => {
 
 function classInfo(name) {
 	const classes = load('item_classes');
-	for (const clName in classes) {
-		if (clName == name) {
-			return classes[clName];
-		}
-	}
-	return {
+	const info = classes && Object.hasOwn(classes, name) ? classes[name] : {
 		name: "",
-		labels: ["Unknown"],
-		description: "The nature of this item is unknown."
+		labels: ["未知"],
+		description: "无法确定此条目的类型。"
 	};
+	if (!Object.hasOwn(itemClassLabels, name)) {
+		return info;
+	}
+	return {...info, labels: [itemClassLabels[name], ...info.labels.slice(1)]};
 }
 
 // getOwner returns the owner (person ID 1) of the given repo.
@@ -401,15 +400,15 @@ function connectLog() {
 				location += l.lon.toFixed(4);
 			}
 
-			let howStored = '<span class="badge bg-red me-1"></span> Interrupted';
+			let howStored = '<span class="badge bg-red me-1"></span> 已中断';
 			if (l.status == 'inserted') {
-				howStored = '<span class="badge bg-green me-1"></span> New';
+				howStored = '<span class="badge bg-green me-1"></span> 新增';
 			} else if (l.status == 'skipped') {
-				howStored = '<span class="badge bg-secondary me-1"></span> Skipped';
+				howStored = '<span class="badge bg-secondary me-1"></span> 已跳过';
 			} else if (l.status == 'updated') {
-				howStored = '<span class="badge bg-blue me-1"></span> Updated';
+				howStored = '<span class="badge bg-blue me-1"></span> 已更新';
 			} else if (l.type == "entity") {
-				howStored = '<span class="badge bg-purple me-1"></span> Processed';
+				howStored = '<span class="badge bg-purple me-1"></span> 已处理';
 			}
 
 			let graphType = "";
@@ -420,7 +419,7 @@ function connectLog() {
 						<path stroke="none" d="M0 0h24v24H0z" fill="none" />
 						<path d="M14 3v4a1 1 0 0 0 1 1h4" />
 						<path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-					</svg> Item`;
+					</svg> 条目`;
 			} else if (l.type == "entity") {
 				graphType = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 						stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
@@ -428,7 +427,7 @@ function connectLog() {
 						<path stroke="none" d="M0 0h24v24H0z" fill="none" />
 						<path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
 						<path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
-					</svg> Entity`;
+					</svg> 实体`;
 			}
 
 			$('.import-stream-row-id', rowElem).innerText = l.row_id || "";

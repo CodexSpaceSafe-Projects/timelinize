@@ -162,7 +162,7 @@ func (s server) enforceHost(next handler) handler {
 				Err:        fmt.Errorf("unrecognized Host header value '%s'", r.Host),
 				HTTPStatus: http.StatusForbidden,
 				Log:        "Host not allowed",
-				Message:    "This endpoint can only be accessed via a trusted host.",
+				Message:    "此接口仅允许通过受信任的主机访问。",
 			}
 		}
 		return next.ServeHTTP(w, r)
@@ -181,7 +181,7 @@ func (s server) enforceOriginAndMethod(method string, next handler) handler {
 					Err:        fmt.Errorf("unrecognized origin '%s'", origin),
 					HTTPStatus: http.StatusForbidden,
 					Log:        "Origin not allowed",
-					Message:    "You can only access this API from a recognized origin.",
+					Message:    "此接口仅接受来自已知来源的请求。",
 				}
 			}
 			if r.Method == http.MethodOptions {

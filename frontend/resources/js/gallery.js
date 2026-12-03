@@ -103,7 +103,7 @@ async function galleryPageMain() {
 		$('.media-timestamp', elem).innerText = `${dt.toLocaleString(DateTime.DATETIME_MED)} ${dt.toFormat("ZZZZ")}`;
 		
 		if (item.score) {
-			$('.media-similarity-score', elem).innerHTML = `<b>${(item.score * 100).toFixed(3)}%</b> match`;
+			$('.media-similarity-score', elem).innerHTML = `<b>${(item.score * 100).toFixed(3)}%</b> 匹配`;
 		}
 
 		$('.filter-results').append(elem);

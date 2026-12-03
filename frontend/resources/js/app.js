@@ -406,13 +406,13 @@ async function closeRepository() {
 		await navigateSPA('/setup', true);
 		notify({
 			type: 'success',
-			title: "Logged out",
-			message: "Timeline closed"
+			title: "已退出",
+			message: "时间线已关闭"
 		});
 		// navigate('/setup', {
 		// 	type: 'success',
-		// 	title: "Logged out",
-		// 	message: "Timeline closed"
+		// 	title: "已退出",
+		// 	message: "时间线已关闭"
 		// });
 	}
 }

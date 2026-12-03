@@ -40,7 +40,7 @@ func init() {
 		Name:            "icloud",
 		Title:           "iCloud",
 		Icon:            "icloud.svg",
-		Description:     "An export of data from Apple iCloud.",
+		Description:     "Apple iCloud 导出数据。",
 		NewOptions:      func() any { return new(Options) },
 		NewFileImporter: func() timeline.FileImporter { return new(FileImporter) },
 	})

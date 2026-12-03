@@ -18,7 +18,7 @@ func init() {
 		Name:            "whatsapp",
 		Title:           "WhatsApp",
 		Icon:            "whatsapp.svg",
-		Description:     "A WhatsApp Chat Export containing (most of the) information from a chat between a fixed set of people",
+		Description:     "包含固定成员之间大部分聊天信息的 WhatsApp 导出文件。",
 		NewFileImporter: func() timeline.FileImporter { return new(Importer) },
 	})
 	if err != nil {

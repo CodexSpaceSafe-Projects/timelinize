@@ -1,4 +1,4 @@
-<title>Welcome to Timelinize</title>
+<title>欢迎使用 Timelinize</title>
 
 <link rel="stylesheet" href="/resources/css/setup.css">
 
@@ -7,10 +7,10 @@
 		<div id="phase-open-repo" class="card card-md">
 			<div class="card-body text-center py-4 p-sm-5">
 				<img src="/resources/images/icon-light.svg" class="logo mb-5">
-				<h1 class="mt-2">Welcome to Timelinize</h1>
-				<p class="text-secondary">Organize your life's data onto your own storage device.</p>
+				<h1 class="mt-2">欢迎使用 Timelinize</h1>
+				<p class="text-secondary">将生活中的数据整理到自己的存储设备上。</p>
 			</div>
-			<div class="hr-text hr-text-center hr-text-spaceless">Create or open timeline</div>
+			<div class="hr-text hr-text-center hr-text-spaceless">创建或打开时间线</div>
 			<div class="card-body">
 
 				<div class="mb-3">
@@ -25,14 +25,12 @@
 								</path>
 								<path d="M17 17v2a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-9a2 2 0 0 1 2 -2h2"></path>
 							</svg>
-							Browse...
+							浏览…
 						</button>
 						<input type="text" id="repo-path" class="form-control"
-							placeholder="Paste folder path or browse">
+							placeholder="粘贴文件夹路径或点击浏览">
 					</div>
-					<div class="form-hint">If a timeline does not exist here, you will be asked if you want to
-						create one. Choose a storage location that has plenty of free space. You can always
-						move or copy your timeline later.</div>
+					<div class="form-hint">如果此处没有时间线，系统会询问是否创建。请选择有足够可用空间的位置。以后随时可以移动或复制时间线。</div>
 				</div>
 			</div>
 		</div>
@@ -40,39 +38,39 @@
 		<div id="phase-repo-person" class="card card-md">
 			<div class="card-body text-center py-4 p-sm-5">
 				<!-- <img src="./static/illustrations/undraw_sign_in_e6hj.svg" height="120" class="mb-n2" alt=""> -->
-				<h1 class="mt-5">Create your profile</h1>
-				<p class="text-secondary">Your timeline starts with you! The information below helps Timelinize recognize you in the data you import. Like the rest of your timeline, this information stays private on your own computer.</p>
+				<h1 class="mt-5">创建个人资料</h1>
+				<p class="text-secondary">时间线从你开始。以下信息有助于 Timelinize 在导入的数据中识别你。与时间线中的其他数据一样，这些信息仅保存在你自己的电脑上。</p>
 			</div>
-			<div class="hr-text hr-text-center hr-text-spaceless">About you</div>
+			<div class="hr-text hr-text-center hr-text-spaceless">关于你</div>
 			<div class="card-body">
 				<div class="mb-3">
-					<div class="form-label required">Your name</div>
-					<input type="text" class="form-control" name="name" placeholder="Mary Paxton" required>
-					<div class="form-hint">Full name is recommended to avoid ambiguity.</div>
+					<div class="form-label required">姓名</div>
+					<input type="text" class="form-control" name="name" placeholder="张晓晨" required>
+					<div class="form-hint">建议填写全名，以免混淆。</div>
 				</div>
 				<div class="mb-3">
-					<div class="form-label">Date of birth</div>
+					<div class="form-label">出生日期</div>
 					<div class="row g-2">
 						<div class="col-5">
 							<select name="dob-month" class="form-select">
-								<option value="">Month</option>
-								<option value="0">January</option>
-								<option value="1">February</option>
-								<option value="2">March</option>
-								<option value="3">April</option>
-								<option value="4">May</option>
-								<option value="5">June</option>
-								<option value="6">July</option>
-								<option value="7">August</option>
-								<option value="8">September</option>
-								<option value="9">October</option>
-								<option value="10">November</option>
-								<option value="11">December</option>
+								<option value="">月</option>
+								<option value="0">一月</option>
+								<option value="1">二月</option>
+								<option value="2">三月</option>
+								<option value="3">四月</option>
+								<option value="4">五月</option>
+								<option value="5">六月</option>
+								<option value="6">七月</option>
+								<option value="7">八月</option>
+								<option value="8">九月</option>
+								<option value="9">十月</option>
+								<option value="10">十一月</option>
+								<option value="11">十二月</option>
 							</select>
 						</div>
 						<div class="col-3">
 							<select name="dob-day" class="form-select">
-								<option value="">Day</option>
+								<option value="">日</option>
 								<option value="1">1</option>
 								<option value="2">2</option>
 								<option value="3">3</option>
@@ -108,31 +106,31 @@
 						</div>
 						<div class="col-4">
 							<select name="dob-year" class="form-select">
-								<option value="">Year</option>
+								<option value="">年</option>
 							</select>
 						</div>
 					</div>
 				</div>
 				<div class="mb-3">
-					<div class="form-label">Birth place</div>
-					<input type="text" class="form-control" name="birth_place" placeholder="City, State/Country">
+					<div class="form-label">出生地点</div>
+					<input type="text" class="form-control" name="birth_place" placeholder="城市、省份或国家/地区">
 				</div>
 				<div class="mb-3">
-					<div class="form-label">Email addresses</div>
+					<div class="form-label">电子邮件地址</div>
 					<input type="text" class="form-control" name="email" placeholder="you@yours.com">
 				</div>
 				<div>
-					<div class="form-label">Phone numbers</div>
+					<div class="form-label">电话号码</div>
 					<input type="text" class="form-control" name="phone" placeholder="123-456-7890">
 				</div>
 			</div>
-			<div class="hr-text hr-text-center hr-text-spaceless">Timeline settings</div>
+			<div class="hr-text hr-text-center hr-text-spaceless">时间线设置</div>
 			<div class="card-body">
 				<div>
 					<label class="form-check">
 						<input id="semantic-features" class="form-check-input" type="checkbox" checked>
-						<span class="form-check-label">Semantic features</span>
-						<div class="form-hint">Enables similarity or "smart" search, but uses more system resources</div>
+						<span class="form-check-label">语义功能</span>
+						<div class="form-hint">启用相似度搜索（智能搜索），但会占用更多系统资源。</div>
 					</label>
 				</div>
 			</div>
@@ -145,14 +143,14 @@
 			<div class="col-4">
 				<div class="progress">
 					<div class="progress-bar" style="width: 25%" role="progressbar" aria-valuenow="25"
-						aria-valuemin="0" aria-valuemax="100" aria-label="25% Complete">
-						<span class="visually-hidden">25% Complete</span>
+						aria-valuemin="0" aria-valuemax="100" aria-label="已完成 25%">
+						<span class="visually-hidden">已完成 25%</span>
 					</div>
 				</div>
 			</div>
 			<div class="col">
 				<div class="btn-list justify-content-end">
-					<a id="continue" class="btn btn-primary">Continue</a>
+					<a id="continue" class="btn btn-primary">继续</a>
 				</div>
 			</div>
 		</div>
@@ -177,15 +175,15 @@
 	<div class="modal-dialog modal-dialog-centered" role="document">
 		<div class="modal-content">
 			<div class="modal-body">
-				<div class="modal-title">No timeline found there</div>
-				<div>Would you like to create a new one at <code id="new-repo-path"></code> or try another folder?
+				<div class="modal-title">在该位置未找到时间线</div>
+				<div>要在 <code id="new-repo-path"></code> 创建时间线，还是选择其他文件夹？
 				</div>
 			</div>
 			<div class="modal-footer">
 				<div class="w-100">
 					<div class="row">
 						<div class="col">
-							<a class="btn w-100" data-bs-dismiss="modal">Try another</a>
+							<a class="btn w-100" data-bs-dismiss="modal">选择其他位置</a>
 						</div>
 						<div class="col">
 							<a id="create-repo" class="btn btn-success w-100" data-bs-dismiss="modal">
@@ -199,7 +197,7 @@
 									<path d="M7.5 7.5l9 9"></path>
 									<path d="M7.5 16.5l9 -9"></path>
 								</svg>
-								Create timeline
+								创建时间线
 							</a>
 						</div>
 					</div>
@@ -215,8 +213,8 @@
 	<div class="modal-dialog modal-dialog-scrollable" role="document">
 		<div class="modal-content">
 			<div class="modal-header">
-				<h5 class="modal-title">Choose a folder for your timeline</h5>
-				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				<h5 class="modal-title">选择时间线所在文件夹</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="关闭"></button>
 			</div>
 			<div class="modal-body">
 
@@ -225,10 +223,10 @@
 			</div>
 			<div class="modal-footer">
 				<a class="btn btn-link link-secondary" data-bs-dismiss="modal">
-					Cancel
+					取消
 				</a>
 				<a id="select-timeline-folder" class="btn btn-primary ms-auto" data-bs-dismiss="modal">
-					Select This Folder
+					选择此文件夹
 				</a>
 			</div>
 		</div>

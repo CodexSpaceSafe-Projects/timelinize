@@ -12,7 +12,7 @@ function changeSettingsTab(target) {
 	});
 	$(target).classList.remove('d-none');
 
-	document.title = `Settings - ${$('h2', target).textContent}`;
+	document.title = `设置 · ${$('h2', target).textContent}`;
 
 	// FIXME: For some reason this causes a duplicate history entry to be added, but after navigating again it disappears
 	window.history.pushState(null, null, target);
@@ -109,7 +109,7 @@ function settingsMapLocObfuscationDrawCreate(e) {
 		elem._center = MapboxDrawGeodesic.getCircleCenter(geojson); // [lon, lat]
 		elem._radius = MapboxDrawGeodesic.getCircleRadius(geojson); // kilometers
 		$('.secret-location-coords', elem).innerText = `${elem._center[1].toFixed(4)}, ${elem._center[0].toFixed(4)}`;
-		$('.secret-location-radius', elem).innerText = `${elem._radius.toFixed(2)} km`;
+		$('.secret-location-radius', elem).innerText = `${elem._radius.toFixed(2)} 千米`;
 		$('.secret-location-name', elem).value = geojson.properties.name || "";
 	}
 
@@ -126,7 +126,7 @@ function settingsMapLocObfuscationUpdate(e) {
 		elem._center = MapboxDrawGeodesic.getCircleCenter(geojson); // [lon, lat]
 		elem._radius = MapboxDrawGeodesic.getCircleRadius(geojson); // kilometers
 		$('.secret-location-coords', elem).innerText = `${elem._center[1].toFixed(4)}, ${elem._center[0].toFixed(4)}`;
-		$('.secret-location-radius', elem).innerText = `${elem._radius.toFixed(2)} km`;
+		$('.secret-location-radius', elem).innerText = `${elem._radius.toFixed(2)} 千米`;
 	}
 }
 
@@ -238,7 +238,7 @@ on('click', '#submit-settings', async event => {
 
 	notify({
 		type: "success",
-		title: "Settings saved",
+		title: "设置已保存",
 		duration: 2000
 	});
 

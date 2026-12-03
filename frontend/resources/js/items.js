@@ -112,11 +112,6 @@ async function itemsMain() {
 		results.items.pop();
 	}
 
-	const classes = load('item_classes');
-	function classInfo(name) {
-		return classes[name] || {name: "-", description: "Unknown item type", labels: "Unknown"};
-	}
-
 	// render all items
 	for (let i = 0; i < results.items?.length; i++) {
 		const item = results.items[i];
@@ -126,7 +121,7 @@ async function itemsMain() {
 		const tpl = cloneTemplate('#tpl-item');
 
 		$('.ds-icon', tpl).style.backgroundImage = `url('/ds-image/${item.data_source_name}')`;
-		$('.ds-icon', tpl).title = `Imported from ${item.data_source_title}`;
+		$('.ds-icon', tpl).title = `来源：${dataSourceLabel(item.data_source_name, item.data_source_title)}`;
 
 		$('.item-id', tpl).innerText = item.id;
 		$('a.item-id', tpl).href = itemLink;
@@ -145,7 +140,7 @@ async function itemsMain() {
 		if (item.has_embedding) {
 			const a = document.createElement('a');
 			a.classList.add("btn", "btn-outline", "secondary");
-			a.innerText = "Similar items";
+			a.innerText = "相似条目";
 			a.href = `?similar_to=${item.id}`;
 			$('.similar-to', tpl).append(a);
 		}
@@ -277,7 +272,7 @@ function renderItemSentTo(tpl, item, repo) {
 		moreEl.classList.add('entity', 'clickable', 'd-flex', 'align-items-center');
 		moreEl.href = `/items/${repo.instance_id}/${item.id}`;
 		moreEl.title = tooltipNames.slice(0, 25).join(', ');
-		moreEl.textContent = `and ${tooltipNames.length} more...`;
+		moreEl.textContent = `另有 ${tooltipNames.length} 人…`;
 		$('.other-entities', tpl).appendChild(moreEl);
 	}
 }

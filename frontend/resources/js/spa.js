@@ -165,7 +165,7 @@ async function navigateSPA(addrBarDestination, scrollToTop) {
 
 			// Render item classification filter dropdowns
 			$$('.filter .tl-item-class-dropdown').forEach(e => {
-				renderFilterDropdown(e, "Types", 'item_classes');
+				renderFilterDropdown(e, "类型", 'item_classes');
 			});
 
 			await queryStringToFilter();
