@@ -15,6 +15,8 @@
 
 Timelinize 几乎可以从任何地方导入数据，包括电脑、手机、在线账户、支持 GPS 的设备、各类应用、联系人列表和相机。
 
+[用 Docker 安装汉化版](#用-docker-安装汉化版)
+
 欢迎[加入 Discord](https://discord.gg/C9dCnTW6qV) 交流。
 
 > [!TIP]
@@ -58,16 +60,32 @@ Timelinize 几乎可以从任何地方导入数据，包括电脑、手机、在
 
 ### 用 Docker 安装汉化版
 
-镜像发布后，在已安装 Docker 的电脑上运行以下命令。镜像支持 Linux amd64 和 arm64。
+汉化版 Docker 镜像已公开，无需登录 GitHub 或 GHCR 即可拉取。镜像支持 `linux/amd64` 和 `linux/arm64`。Windows 上的 Docker Desktop 请使用 Linux 容器模式。[公开镜像包](https://github.com/orgs/CodexSpaceSafe-Projects/packages/container/package/timelinize-zh)
+
+安装并启动 Docker，然后在终端运行以下命令。
 
 ```shell
 docker pull ghcr.io/codexspacesafe-projects/timelinize-zh:latest
 docker run -d --name timelinize-zh -p 127.0.0.1:12002:12002 -v timelinize-zh-config:/app/.config/timelinize -v timelinize-zh-data:/repo ghcr.io/codexspacesafe-projects/timelinize-zh:latest
 ```
 
-在浏览器打开 <http://127.0.0.1:12002>，选择 `/repo/我的时间线` 创建时间线。Docker 数据卷会保存应用设置及时间线数据。导入电脑上的文件时，启动容器时需将所在文件夹挂载到容器中。
+在浏览器打开 <http://127.0.0.1:12002>，在 **创建或打开时间线** 中输入 `/repo/我的时间线`。`timelinize-zh-config` 数据卷保存应用设置，`timelinize-zh-data` 数据卷保存 `/repo` 中的时间线数据。
 
-每次向 `zh-CN` 推送都会自动构建镜像并更新 `latest`。推送 `zh-v*` 标签时还会发布同名版本镜像，比如 `zh-v1.0.0`。[构建记录](https://github.com/CodexSpaceSafe-Projects/timelinize/actions/workflows/docker-publish.yaml?query=branch%3Azh-CN)
+要导入电脑上的文件，在 `docker run` 命令的镜像名称前加上 `--mount "type=bind,source=本机文件夹的绝对路径,target=/import,readonly"`，将 `source` 换成实际路径，再在导入页面选择 `/import`。如果容器已启动，需要用新参数重新创建它。
+
+### 更新 Docker 镜像
+
+先拉取新版镜像，再停止并移除旧容器。
+
+```shell
+docker pull ghcr.io/codexspacesafe-projects/timelinize-zh:latest
+docker stop timelinize-zh
+docker rm timelinize-zh
+```
+
+重新运行上面的 `docker run` 命令，沿用原有数据卷和导入目录挂载。新容器会继续使用原数据卷中的设置和时间线。
+
+向 `zh-CN` 推送会自动触发构建，成功后更新 `latest`。为汉化版提交创建并推送 `zh-v*` 标签时，会发布同名版本镜像，比如 `zh-v1.0.0`。[构建记录](https://github.com/CodexSpaceSafe-Projects/timelinize/actions/workflows/docker-publish.yaml?query=branch%3Azh-CN)
 
 ### 原生安装
 
