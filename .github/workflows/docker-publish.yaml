@@ -3,7 +3,7 @@ name: Publish Chinese Docker image
 on:
   push:
     branches:
-      - zh-CN
+      - main
     tags:
       - 'zh-v*'
 
@@ -119,7 +119,7 @@ jobs:
           images: ${{ env.IMAGE_NAME }}
           flavor: latest=false
           tags: |
-            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/zh-CN' }}
+            type=raw,value=latest,enable=${{ github.ref == 'refs/heads/main' }}
             type=ref,event=tag
             type=sha,format=long
 

@@ -85,11 +85,11 @@ docker rm timelinize-zh
 
 重新运行上面的 `docker run` 命令，沿用原有数据卷和导入目录挂载。新容器会继续使用原数据卷中的设置和时间线。
 
-向 `zh-CN` 推送会自动触发构建，成功后更新 `latest`。为汉化版提交创建并推送 `zh-v*` 标签时，会发布同名版本镜像，比如 `zh-v1.0.0`。[构建记录](https://github.com/CodexSpaceSafe-Projects/timelinize/actions/workflows/docker-publish.yaml?query=branch%3Azh-CN)
+向 `main` 推送会自动触发构建，成功后更新 `latest`。为汉化版提交创建并推送 `zh-v*` 标签时，会发布同名版本镜像，比如 `zh-v1.0.0`。[构建记录](https://github.com/CodexSpaceSafe-Projects/timelinize/actions/workflows/docker-publish.yaml?query=branch%3Amain)
 
 ### 原生安装
 
-上游提供适用于各平台的[预编译版本](https://github.com/timelinize/timelinize/releases/latest)。汉化版也可以从 `zh-CN` 分支源码构建。[安装指南](https://timelinize.com/docs/install)
+上游提供适用于各平台的[预编译版本](https://github.com/timelinize/timelinize/releases/latest)。汉化版也可以从本仓库的 `main` 分支源码构建。[安装指南](https://timelinize.com/docs/install)
 
 ## 开发
 
